@@ -19,9 +19,7 @@ regenerate = ["yidl-dataclass==0.1.1"]
 [project.scripts]
 yidl-undoable-regenerate-base = "yidl_undoable.regenerate_undoable_base:main"
 [tool.uv.sources]
-yidl = {path = "../yidl", editable = true}
 yidl-cache = {path = "../yidl-cache", editable = true}
-astichi = {path = "../astichi", editable = true}
 yidl-lifecycle = {path = "../yidl-lifecycle", editable = true}
 [tool.hatch.build.targets.wheel]
 packages = ["src/yidl_undoable"]
