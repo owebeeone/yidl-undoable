@@ -43,6 +43,9 @@ def complete(h, token, entry):
 )
 def test_outer_completion_requires_exact_nesting_closure(monkeypatch, entry, stage):
     h, node, old = initialized()
+    events = []
+    h.subscribe(events.append)
+    subscribe(node, events.append)
     token = h.begin()
     node.value = 7
     backend_type = type(h._backend)
@@ -62,6 +65,7 @@ def test_outer_completion_requires_exact_nesting_closure(monkeypatch, entry, sta
     monkeypatch.setattr(backend_type, "commit", fail)
     with pytest.raises(HistoryFaultError) as caught:
         complete(h, token, entry)
+    assert events == []
     assert caught.value.__cause__ is (
         failure if stage == "changed_then_failure" else None
     )
@@ -374,3 +378,97 @@ def test_outer_commit_requires_confirmed_selection_installation(monkeypatch, ent
     assert h.last_completion is token.completion
     assert token.completion.publication_complete and token.completion.finalized
     assert_faulted(h, node, old)
+
+
+def test_listener_failure_cannot_replace_outcome_or_mutate_history(caplog):
+    h, node, _ = initialized()
+    events = []
+    rejected = []
+
+    def attack(event):
+        for action in (h.begin, h.undo, h.redo, h.commit, h.rollback):
+            try:
+                action()
+            except ReentrantOperationError:
+                rejected.append(action)
+        event.operation = "changed"
+
+    h.subscribe(attack)
+    h.subscribe(events.append)
+    with h.begin():
+        node.value = 1
+    failure = ValueError("body")
+    with pytest.raises(ValueError) as caught:
+        with h.begin():
+            raise failure
+    assert caught.value is failure
+    assert rejected == [h.begin, h.undo, h.redo, h.commit, h.rollback] * 2
+    assert "FrozenInstanceError" in caplog.text
+    assert [event.operation for event in events] == ["commit", "rollback"]
+    assert h.undo() and node.value == 0
+
+
+def test_pending_delivery_skips_disposed_and_late_registrations(caplog):
+    pending = []
+    h = UndoRedoManager(notification_queue=pending.append)
+    node = Model(transaction_manager=h)
+    h.initialize(node)
+    events = []
+    stop = subscribe(node, events.append)
+    stop_history = h.subscribe(events.append)
+
+    def attack(event):
+        h.undo()
+
+    subscribe(node, attack)
+    subscribe(node, events.append)
+    with h.begin():
+        node.value = 7
+    stop()
+    stop()
+    stop_history()
+    subscribe(node, events.append)
+    pending.pop()()
+    assert "ReentrantOperationError" in caplog.text
+    assert len(events) == 1 and node.value == 7
+    assert isinstance(events[0].changed_fields, frozenset)
+    with pytest.raises(AttributeError):
+        events[0].node_id = 0
+
+
+def test_queue_failure_preserves_outcomes_and_original_error(caplog):
+    def post(drain):
+        h.begin()
+
+    h = UndoRedoManager(notification_queue=post)
+    node = Model(transaction_manager=h)
+    h.initialize(node)
+    h.subscribe(lambda event: pytest.fail("no synchronous fallback"))
+    with h.begin():
+        node.value = 7
+    assert node.value == 7 and h.undo() and h.redo()
+    error = LookupError("original")
+    with pytest.raises(LookupError) as caught:
+        with h.begin():
+            raise error
+    assert caught.value is error
+    assert h.active_transaction_for() is None
+    assert "ReentrantOperationError" in caplog.text
+
+
+def test_capacity_changes_are_fenced_during_edit_and_delivery():
+    h, node, _ = initialized()
+    errors = []
+
+    def resize(event):
+        try:
+            h.max_undo_steps = 0
+        except ReentrantOperationError as exc:
+            errors.append(exc)
+
+    h.subscribe(resize)
+    with h.begin():
+        node.value = 5
+        with pytest.raises(RuntimeError, match="idle"):
+            h.max_undo_steps = 0
+    assert len(errors) == 1 and h.max_undo_steps == 500 and h.undo_count == 1

@@ -34,6 +34,9 @@ with h.begin():
 assert a.seen[-1] == (1, 1, 1, tuple)
 assert h.undo()
 h.begin()
+events = []
+h.subscribe(events.append)
+subscribe(a, events.append)
 a.value = 5
 b.value = -1
 with pytest.raises(BaseExceptionGroup):
@@ -42,10 +45,12 @@ assert h.active_transaction_for() is not None and a.value == 5
 b.value = 3
 h.validate()
 assert h.frame_id == 0 and h.frame_count == 2
+assert events == []
 b.valid = False
 with pytest.raises(BaseExceptionGroup):
     h.commit()
 assert h.active_transaction_for() is None and a.value == b.value == 0 and h.can_redo()
+assert events == [HistoryEvent("rollback", 0, 0)]
 b.valid = True
 assert h.redo() and (a.value, b.value) == (1, 2)
 assert h.undo()

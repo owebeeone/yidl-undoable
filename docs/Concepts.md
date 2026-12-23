@@ -66,4 +66,7 @@ assert history.frame_count == 2
 `cursor` counts positions in the surviving history. `frame_id` is a separately
 allocated increasing ID; after branching it need not equal the cursor.
 Every successful outer commit creates a frame, including a no-op edit.
-There is currently no retention limit or disk-backed history.
+By default the manager keeps 500 steps plus a baseline. Set
+`history.max_undo_steps` to adjust the limit. Check `history.undo_count` and
+`history.redo_count` for the retained steps in each direction. History lives
+in memory.

@@ -2,6 +2,7 @@
 
 from .undoable import undoable
 from .transaction_yidl import UndoRedoManager, DEFAULT_TRANSACTION
+from .notifications import HistoryEvent, ValueChangeEvent, subscribe
 from .undoable_markers import (
     binding,
     classvar,
@@ -32,6 +33,9 @@ from .snapshots import FrameSnapshot, SnapshotNode
 __all__ = [
     "undoable",
     "UndoRedoManager",
+    "HistoryEvent",
+    "ValueChangeEvent",
+    "subscribe",
     "DEFAULT_TRANSACTION",
     "AbsentReadPolicy",
     "RaiseAbsent",

@@ -11,7 +11,16 @@ class Item:
 
 h = UndoRedoManager()
 a = Item(transaction_manager=h)
+observed = []
+
+
+def record(event):
+    observed.append((event, h.active_transaction_for(), h.frame_id, a.value))
+
+
+unsubscribe = h.subscribe(record)
 h.initialize(a)
+assert not h.undo()
 with pytest.raises(TransactionRequiredError):
     a.value = 2
 with h.begin() as token:
@@ -52,3 +61,19 @@ assert h.active_transaction_for() is replacement
 h.rollback()
 with pytest.raises(RuntimeError):
     h.begin("wrong")
+assert not h.redo()
+assert h.undo() and h.can_redo()
+assert h.redo()
+assert observed == [
+    (HistoryEvent("commit", 0, 1), None, 1, 2),
+    (HistoryEvent("rollback", 1, 1), None, 1, 2),
+    (HistoryEvent("rollback", 1, 1), None, 1, 2),
+    (HistoryEvent("commit", 1, 2), None, 2, 4),
+    (HistoryEvent("rollback", 2, 2), None, 2, 4),
+    (HistoryEvent("rollback", 2, 2), None, 2, 4),
+    (HistoryEvent("undo", 2, 1), None, 1, 2),
+    (HistoryEvent("redo", 1, 2), None, 2, 4),
+]
+unsubscribe()
+unsubscribe()
+assert h.undo() and len(observed) == 8

@@ -20,7 +20,7 @@ excluded. These annotations do not enforce runtime types.
 
 ## Manager operations
 
-`UndoRedoManager(tx_key=DEFAULT_TRANSACTION, absent_policy=None)` fixes its key and
+`UndoRedoManager(tx_key=DEFAULT_TRANSACTION, absent_policy=None, notification_queue=None, max_undo_steps=500)` fixes its key and
 absence policy. `None` chooses `RaiseAbsent()`; the other supported policy is
 `ReadLastVisible()`. Initialize exactly once with `initialize(*roots)` and at least
 one root. Setup views expose constructor baselines without creating history.
@@ -40,7 +40,7 @@ the body's exception and cannot abort a replacement edit.
 
 Every successful outer commit publishes a frame, including untouched and transient-only
 edits. `cursor` is the surviving zero-based position, `frame_id` is a monotonically
-allocated ID and `frame_count` includes frame zero. These IDs differ from transaction
+allocated ID and `frame_count` includes the oldest retained baseline. These IDs differ from transaction
 and node IDs. `undo()`/`redo()` return false at boundaries and reject editing.
 `can_undo()`/`can_redo()` return false while editing.
 
@@ -48,6 +48,83 @@ and node IDs. `undo()`/`redo()` return false at boundaries and reject editing.
 ordinary live roots for the pending graph while editing; `current_roots` always
 returns committed current roots. `node.present` follows the corresponding graph;
 `node.node_id` and `node.transaction_manager` are read-only diagnostics.
+
+### Undo capacity and counts
+
+`manager.max_undo_steps` defaults to 500. Assign a nonnegative integer to
+change it before initialization or while idle. Zero keeps only the current
+frame. `None` allows unlimited history. Negative integers raise `ValueError`.
+Booleans and other types raise `TypeError`. Resizing during an edit, completion
+or same-manager callback is rejected.
+
+Each outer commit consumes one step regardless of nested scopes, node count
+or number of writes. Rollback and validation previews consume none. At capacity
+the oldest retained frame advances. Frame IDs never change. A commit after
+undo discards the redo branch first.
+
+After initialization, `undo_count` and `redo_count` report retained steps on
+either side of the cursor. Their sum is `frame_count - 1`. Use `can_undo()`
+and `can_redo()` for actions since navigation is disabled while editing.
+Reducing capacity keeps the current frame, then the nearest undo steps, then
+the nearest redo steps that fit. For example, reducing to 3 with two undo and
+five redo steps leaves two undo and one redo. Increasing capacity cannot
+recover discarded frames. Changing the limit emits no notifications.
+
+This is a step limit, not a byte limit. The manager keeps registered nodes,
+reattachment baselines and any earlier descendant values needed for
+`ReadLastVisible()`. Snapshots and pinned views keep their original epochs alive.
+
+### History and value notifications
+
+Pass an existing FIFO posting function to the manager to defer both kinds of
+notifications. For example, given an undoable model with a managed value field,
+
+```python
+from yidl_undoable import UndoRedoManager, subscribe
+
+manager = UndoRedoManager(notification_queue=desk.delivery.post)
+item = Item(transaction_manager=manager)
+manager.initialize(item)
+stop_values = subscribe(item, on_value_change)
+stop_history = manager.subscribe(on_history)
+
+with manager.begin():
+    item.value = 42
+
+# At disposal, cancel even deliveries that have already been posted.
+stop_values()
+stop_history()
+```
+
+`subscribe(instance, callback)` binds to one node in its owning manager.
+Live default, working and current views share that identity. Snapshot nodes
+and pinned historical views cannot subscribe. The frozen `ValueChangeEvent`
+contains `operation`, `previous_frame_id`, `current_frame_id`, `node_id`,
+`changed_fields` (a frozenset of names), `previous_present` and `current_present`.
+
+Each registration receives at most one event per commit, undo or redo. Only
+direct managed fields with unequal committed values are included. Restoring a
+value during an edit produces no change. References compare by node ID, so
+editing a child leaves the parent's reference unchanged. On disappearance or
+reappearance all managed names change availability. Both-absent nodes and empty
+change sets are silent. Events contain no snapshots. At delivery the manager
+may already be on a later frame, so check live presence before reading values.
+
+`manager.subscribe(callback)` receives frozen
+`HistoryEvent(operation, previous_frame_id, current_frame_id)` records for every
+confirmed outer commit or rollback and successful undo or redo. Rollback
+reports equal frame IDs, including when validation fails and cleanup succeeds.
+Use this signal to discard pending previews. Initialization, validation previews,
+inner commits, navigation at a boundary and unconfirmed faults emit nothing.
+
+The manager captures events after confirmation while idle. It calls
+`notification_queue(drain)` once per nonempty batch. Run each zero-argument
+`drain` once in posting order on the manager's owning thread. With the default
+`None`, delivery is synchronous. Both APIs share registration order and return
+idempotent unsubscribe functions. New listeners cannot receive earlier events.
+Same-manager history mutations during posting or delivery raise
+`ReentrantOperationError`. Ordinary listener exceptions are logged and delivery
+continues. Posting failures are logged without retry or synchronous fallback.
 
 ## Fields
 
@@ -208,8 +285,9 @@ omitted from initialization, aborted creations and future-only objects at an ear
 cursor cannot be resurrected. Removed nodes' touched data is discarded; restoration
 starts from their last visible committed baseline.
 
-`RaiseAbsent()` rejects absent managed reads. `ReadLastVisible()` uses only surviving
-frames at or before the cursor; descendants are read-only facades pinned to that frame.
+`RaiseAbsent()` rejects absent managed reads. `ReadLastVisible()` uses the last
+visible revision at or before the cursor, even when it precedes the undo window.
+Descendants are read-only facades pinned to that revision.
 Neither policy permits absent managed writes. Management fields remain accessible.
 New provisional parents propagate ordinary/working child views before attachment
 as well as afterward. Their current managed view remains absent until publication.

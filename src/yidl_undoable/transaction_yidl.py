@@ -1,8 +1,10 @@
 """One aggregate participant, one Lifecycle backend, one publication assignment."""
 
 from dataclasses import dataclass, field, replace
+from .notifications import HistoryEvent, notify
 from .history import (
     FieldHistory,
+    nodes_through,
     FrameRecord,
     NodeHistory,
     HistoryEpoch,
@@ -72,7 +74,17 @@ class Aggregate:
 
 
 class UndoRedoManager:
-    def __init__(self, *, tx_key=DEFAULT_TRANSACTION, absent_policy=None):
+    def __init__(
+        self,
+        *,
+        tx_key=DEFAULT_TRANSACTION,
+        absent_policy=None,
+        notification_queue=None,
+        max_undo_steps=500,
+    ):
+        if notification_queue is not None and not callable(notification_queue):
+            raise TypeError("notification_queue must be callable")
+        self._notification_queue = notification_queue
         self._callback_depth = 0
         self._state = Setup()
         dispatch(self, "transaction key hashing", lambda: hash(tx_key))
@@ -93,6 +105,59 @@ class UndoRedoManager:
         self._installed_selection = None
         self._installed_token = None
         self.last_completion = None
+        self._listeners = {}
+        self.max_undo_steps = max_undo_steps
+
+    def subscribe(self, listener):
+        """Observe confirmed HistoryEvents. Return an idempotent unsubscribe."""
+        return self._subscribe(None, listener)
+
+    def _subscribe(self, node_id, listener):
+        if not callable(listener):
+            raise TypeError("history listener must be callable")
+        key = object()
+        self._listeners[key] = (node_id, listener)
+
+        def unsubscribe():
+            self._listeners.pop(key, None)
+
+        return unsubscribe
+
+    @property
+    def max_undo_steps(self):
+        return self._max_undo_steps
+
+    @max_undo_steps.setter
+    def max_undo_steps(self, max_undo_steps):
+        require_mutation(self)
+        if self._edit is not None:
+            raise RuntimeError("resizing history requires idle history")
+        if max_undo_steps is not None:
+            if type(max_undo_steps) is not int:
+                raise TypeError("max_undo_steps must be an integer or None")
+            if max_undo_steps < 0:
+                raise ValueError("max_undo_steps must be nonnegative")
+        if self._selection is not None:
+            selection = self._limit(self._selection, max_undo_steps)
+            if selection is not self._selection:
+                self._selection = selection
+                # The last publication evidence must not pin the discarded epoch.
+                self._installed_selection = None
+                self._installed_token = None
+        self._max_undo_steps = max_undo_steps
+
+    def _limit(self, selection, limit):
+        if limit is None or len(selection.epoch.frames) <= limit + 1:
+            return selection
+        return selection.limited(limit, isinstance(self.absent_policy, ReadLastVisible))
+
+    @property
+    def undo_count(self):
+        return self.cursor
+
+    @property
+    def redo_count(self):
+        return self.frame_count - self.cursor - 1
 
     @property
     def tx_key(self):
@@ -425,16 +490,7 @@ class UndoRedoManager:
         if not preview:
             self._next_frame_id += 1
         cutoff = self.frame_id
-        nodes = {}
-        for node_id, history in self._selection.epoch.nodes.items():
-            presence = tuple(f for f in history.presence if f <= cutoff)
-            if presence:
-                fields = {
-                    name: hist.trim(cutoff) for name, hist in history.fields.items()
-                }
-                nodes[node_id] = NodeHistory(
-                    history.schema, immutable(fields), presence
-                )
+        nodes = nodes_through(self._selection.epoch.nodes, cutoff)
         candidate = self._candidate(edit.roots)
         for node_id in candidate:
             state = self._nodes[node_id]
@@ -459,7 +515,7 @@ class UndoRedoManager:
         selection = PublishedSelection(
             HistoryEpoch(immutable(nodes), frames), len(frames) - 1
         )
-        return PreparedCommit(selection)
+        return PreparedCommit(self._limit(selection, self.max_undo_steps))
 
     @property
     def cursor(self):
@@ -493,10 +549,9 @@ class UndoRedoManager:
         if isinstance(facade._u_pin, CandidateRead):
             return facade.node_id in facade._u_pin.fields
         if facade._u_pin is not None:
-            epoch, frame_id = facade._u_pin
-            return facade.node_id in next(
-                f.present for f in epoch.frames if f.frame_id == frame_id
-            )
+            # Historical pins arise only by following a committed managed edge.
+            # Its target was present even if the frame is no longer navigable.
+            return True
         if self._selection is None:
             return False
         if self._edit and facade._u_view != "current":
@@ -632,7 +687,9 @@ class UndoRedoManager:
         cursor = self.cursor + delta
         if not 0 <= cursor < self.frame_count:
             return False
-        self._selection = PublishedSelection(self._selection.epoch, cursor)
+        previous = self._selection
+        self._selection = PublishedSelection(previous.epoch, cursor)
+        notify(self, "undo" if delta < 0 else "redo", previous)
         return True
 
     def undo(self):
@@ -800,6 +857,9 @@ class UndoRedoManager:
             self._completion_fault(owner, failure)
         self.last_completion = completion
         self._state = Idle()
+        notify(
+            self, "commit" if completion.publication_complete else "rollback", owner.selection
+        )
         if failure is not None:
             raise failure
         return result

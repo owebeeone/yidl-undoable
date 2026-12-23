@@ -58,8 +58,15 @@ so abandoned branches stay readable only through their pinned snapshots.
 
 Lookup uses binary predecessor search, explicitly rejecting negative positions.
 Undo/redo select a new cursor over the same epoch. Commits copy outer mappings and
-touched version arrays; traversal, node retention and presence histories are unbounded
-in this first in-memory implementation. Working membership is recomputed because raw
+touched version arrays. At the undo limit the new epoch keeps a moving baseline
+and the retained frames. Each sparse field keeps the predecessor needed at the
+baseline plus later writes. Presence retains the last entry through the baseline
+and later visible frames. With `ReadLastVisible`, absent nodes can also require
+earlier child revisions. Compaction follows their frozen edges at the last
+visible revision and preserves those field predecessors. The node registry and
+externally held snapshots can outlive the window.
+
+Working membership is recomputed because raw
 lists may escape. Converters are trusted to return separated editable/stable data;
 completion freezes private immutable copies before detaching working references.
 
