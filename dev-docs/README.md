@@ -2,6 +2,7 @@
 
 - [Specialized/cache integration](SpecializedAccessorIntegration.md): normal decorator, shipped builder, regression matrix and publication boundary.
 - [Builder-cache probe](SpecializedAccessorCacheProbe.md): bounded cold/warm/fresh-process measurements.
+- [Field-name collision findings](FieldNameCollisionFindings.md): seven field names that fail or return wrong data, their causes, and where each could be fixed. Nothing fixed.
 - [End-user documentation specification](documentation/Specification.md) and [independent review](documentation/AdversarialReview.md).
 
 - [Specialized accessor experiment](SpecializedAccessorExperiment.md): opt-in
