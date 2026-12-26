@@ -159,7 +159,7 @@ def _decorate(
         if issubclass(cls, RuntimeFacade)
         else type(f"{cls.__name__}_UserBase", (RuntimeFacade, cls), {"__slots__": ()})
     )
-    result = namespace["build_undoable_class"](base, schema=schema)
+    result = namespace["build_undoable_class"](base, schema)
     result.__module__, result.__qualname__ = cls.__module__, cls.__qualname__
     result.__undoable_source__ = source
     return result

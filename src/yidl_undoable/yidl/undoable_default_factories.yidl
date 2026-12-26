@@ -5,7 +5,7 @@ concept UndoableDefaultFactories extends previous.UndoableManaged {
     contribution Factory = OptionalParam {
         as InitParam index FieldOrder order FieldOrder
         target init_params { build /ClassDef }
-        ident field_name = FieldName
+        ident _u_field_name = FieldName
     }
     matcher Constructors(field: Fields) -> contribution {
         rule factory when Init == True and HasDefaultFactory == True -> Factory

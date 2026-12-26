@@ -1,11 +1,12 @@
 # Generated model: Model
-from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY
+from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY as _u_has_default_factory
+_u_property = property
 
-def build_undoable_class(base_cls, *, schema):
+def build_undoable_class(_u_base_cls, _u_schema):
 
-    class Model(base_cls):
+    class Model(_u_base_cls):
         __slots__ = ()
-        __undoable_schema__ = schema
+        __undoable_schema__ = _u_schema
         pass
         pass
         pass
@@ -16,14 +17,14 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        def __init__(self, *, transaction_manager, value=_HAS_DEFAULT_FACTORY, temporary=_HAS_DEFAULT_FACTORY):
-            state = self._u_start(transaction_manager)
-            state.inputs['value'] = value
-            state.inputs['temporary'] = temporary
-            self._u_finish(state)
-        __init__.__annotations__ = {fact['field_name']: fact['annotation'] for fact in schema.fields if fact['init'] and fact['field_kind'] not in {'classvar', 'local_store'}}
+        def __init__(self, *, transaction_manager, value=_u_has_default_factory, temporary=_u_has_default_factory):
+            _u_node = self._u_start(transaction_manager)
+            _u_node.inputs['value'] = value
+            _u_node.inputs['temporary'] = temporary
+            self._u_finish(_u_node)
+        __init__.__annotations__ = {_u_fact['field_name']: _u_fact['annotation'] for _u_fact in _u_schema.fields if _u_fact['init'] and _u_fact['field_kind'] not in {'classvar', 'local_store'}}
 
-        @property
+        @_u_property
         def value(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
@@ -40,7 +41,7 @@ def build_undoable_class(base_cls, *, schema):
                 raise _u_capture_0.transaction_error('value' + ': constructor baselines are read-only')
             self._u_state.manager._write_managed(self, 'value', value)
 
-        @property
+        @_u_property
         def temporary(self):
             state = self._u_state
             if state.constructing:
@@ -84,7 +85,7 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        @property
+        @_u_property
         def value(self):
             state = self._u_state
             state.manager._require_confirmed()
@@ -110,7 +111,7 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        @property
+        @_u_property
         def value(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state

@@ -61,7 +61,7 @@ for layer, concept_name, additions in features:
     executable = {"__name__": "canonical_layers"}
     exec(compile(tree, f"<LayerNode.{layer}>", "exec"), executable)
     base = type("LayerBase", (RuntimeFacade, declaration), {"__slots__": ()})
-    model = executable["build_undoable_class"](base, schema=schema)
+    model = executable["build_undoable_class"](base, schema)
     h = UndoRedoManager()
     x = model(transaction_manager=h)
     h.initialize(x)

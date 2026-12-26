@@ -23,6 +23,29 @@ RESERVED = {
     "__undoable_schema__",
     "__undoable_source__",
 }
+# A field becomes a keyword argument of ``__init__`` and a name in the generated
+# class body, so it cannot use a name that already has a meaning in either.
+RESERVED_FIELDS = RESERVED | {
+    "self",
+    "__init__",
+    "__slots__",
+    "__eq__",
+    "__hash__",
+    "__lt__",
+    "__le__",
+    "__gt__",
+    "__ge__",
+}
+# Generated methods and the builder read these where the class itself is visible.
+RESERVED_CLASSES = {
+    "AttributeError",
+    "NotImplemented",
+    "isinstance",
+    "_u_base_cls",
+    "_u_schema",
+    "_u_property",
+    "_u_has_default_factory",
+}
 SUPPORTED = {
     "managed",
     "const",
@@ -55,6 +78,9 @@ class Schema:
 
 
 def harvest_undoable_definition(cls, *, eq=False, order=False):
+    # Templates call the slots that receive the class's name ``_u_class_...``.
+    if cls.__name__ in RESERVED_CLASSES or cls.__name__.startswith("_u_class_"):
+        raise UndoableDefinitionError(f"{cls.__name__}: reserved class name")
     bases = [b for b in cls.__bases__ if hasattr(b, "__undoable_schema__")]
     if len(bases) > 1:
         raise UndoableDefinitionError(
@@ -68,7 +94,9 @@ def harvest_undoable_definition(cls, *, eq=False, order=False):
         logical.update(inherited.logical)
     local = get_annotations(cls, eval_str=False)
     for name, annotation in local.items():
-        if name in RESERVED or name.startswith(("_u_", "_y_", "__undoable_")):
+        if name in RESERVED_FIELDS or name.startswith(
+            ("_u_", "_y_", "__undoable_")
+        ):
             raise UndoableDefinitionError(f"{cls.__name__}.{name}: reserved field name")
         raw = cls.__dict__.get(name, field())
         if isinstance(raw, UndoableMarker):

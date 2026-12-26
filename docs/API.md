@@ -330,12 +330,19 @@ and `ReentrantOperationError`. `UndoableDefinitionError` is the public alias of
 Lifecycle's ValueError declaration class, preserving immediate errors from the exact
 underlying Lifecycle marker factories. Decoration and provider diagnostics add field/class context.
 
-## Known field-name limitation
+## Reserved names
 
-A declared field named `schema` currently collides with a generated class capture
-and raises `NameError` during decoration. Use a different name. This existing
-limitation is documented for the 0.1.1 release; arbitrary field-name support is
-not claimed by the Python 3.15 qualification.
+These names raise `UndoableDefinitionError` when the class is decorated:
+
+| Used as | Reserved |
+| --- | --- |
+| Field | `self`, `transaction_manager`, `default`, `current`, `working`, `present`, `node_id` |
+| Field | `__init__`, `__slots__`, `__eq__`, `__hash__`, `__lt__`, `__le__`, `__gt__`, `__ge__`, `__undoable_schema__`, `__undoable_source__` |
+| Field | any name starting with `_u_`, `_y_` or `__undoable_` |
+| Class | `AttributeError`, `NotImplemented`, `isinstance`, `_u_base_cls`, `_u_schema`, `_u_property`, `_u_has_default_factory`, or any name starting with `_u_class_` |
+
+Fields named `schema`, `state`, `property`, `fact` or `field_name` failed or
+returned wrong data up to version 0.1.3. They now work.
 
 ## Generated builder cache
 

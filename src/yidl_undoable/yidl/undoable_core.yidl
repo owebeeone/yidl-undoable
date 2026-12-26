@@ -38,15 +38,16 @@ concept UndoableCore {
     computed collection InitVars: UndoableField from Fields where FieldKind == "initvar"
     computed collection ClassVars: UndoableField from Fields where FieldKind == "classvar"
     resource ModuleRoot = code $[
-        from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY
-        def build_undoable_class(base_cls, *, schema):
+        from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY as _u_has_default_factory
+        _u_property = property
+        def build_undoable_class(_u_base_cls, _u_schema):
             astichi_hole(class_body)
             astichi_hole(return_statement)
     ]$
     resource ClassBundle = template $[
-        class class_name_0__astichi_arg__(astichi_pass(base_cls, outer_bind=True)):
+        class _u_class_name_0__astichi_arg__(astichi_pass(_u_base_cls, outer_bind=True)):
             __slots__ = ()
-            __undoable_schema__ = astichi_pass(schema, outer_bind=True)
+            __undoable_schema__ = astichi_pass(_u_schema, outer_bind=True)
             with astichi_hole(comparison_reset) as astichi_fallback:
                 pass
             with astichi_hole(order_reset) as astichi_fallback:
@@ -56,24 +57,24 @@ concept UndoableCore {
             with astichi_hole(class_values) as astichi_fallback:
                 pass
             def __init__(self, init_params__astichi_param_hole__, *, transaction_manager):
-                state = self._u_start(transaction_manager)
+                _u_node = self._u_start(transaction_manager)
                 with astichi_hole(init_values) as astichi_fallback:
                     pass
-                self._u_finish(state)
+                self._u_finish(_u_node)
             __init__.__annotations__ = {
-                fact["field_name"]: fact["annotation"]
-                for fact in astichi_pass(schema, outer_bind=True).fields
-                if fact["init"] and fact["field_kind"] not in {"classvar", "local_store"}
+                _u_fact["field_name"]: _u_fact["annotation"]
+                for _u_fact in astichi_pass(_u_schema, outer_bind=True).fields
+                if _u_fact["init"] and _u_fact["field_kind"] not in {"classvar", "local_store"}
             }
             with astichi_hole(properties) as astichi_fallback:
                 pass
-        class current_class_0__astichi_arg__(class_name_1__astichi_arg__):
+        class _u_class_current_0__astichi_arg__(_u_class_name_1__astichi_arg__):
             __slots__ = ()
             with astichi_hole(current_comparison) as astichi_fallback:
                 pass
             with astichi_hole(current_properties) as astichi_fallback:
                 pass
-        class working_class_0__astichi_arg__(class_name_2__astichi_arg__):
+        class _u_class_working_0__astichi_arg__(_u_class_name_2__astichi_arg__):
             __slots__ = ()
             with astichi_hole(working_comparison) as astichi_fallback:
                 pass
@@ -81,7 +82,7 @@ concept UndoableCore {
                 pass
     ]$
     resource RequiredParam = template $[
-        def astichi_params(*, field_name__astichi_arg__):
+        def astichi_params(*, _u_field_name__astichi_arg__):
             pass
     ]$
     resource EmptyParams = template $[
@@ -89,44 +90,44 @@ concept UndoableCore {
             pass
     ]$
     resource OptionalParam = template $[
-        def astichi_params(*, field_name__astichi_arg__=_HAS_DEFAULT_FACTORY):
+        def astichi_params(*, _u_field_name__astichi_arg__=_u_has_default_factory):
             pass
-    ]$ { keep _HAS_DEFAULT_FACTORY }
+    ]$ { keep _u_has_default_factory }
     resource InitValue = template $[
-        astichi_pass(state, outer_bind=True).inputs[astichi_bind_external(field_name)] = astichi_pass(field_value__astichi_arg__, outer_bind=True)
+        astichi_pass(_u_node, outer_bind=True).inputs[astichi_bind_external(_u_field_name)] = astichi_pass(_u_field_value__astichi_arg__, outer_bind=True)
     ]$
     resource HiddenInitVar = template $[
-        @property
-        def getter__astichi_arg__(self):
-            raise AttributeError(astichi_bind_external(field_name) + ': constructor-only input')
-        @setter_target__astichi_arg__.setter
-        def setter__astichi_arg__(self, value):
-            raise AttributeError(astichi_bind_external(field_name) + ': constructor-only input')
+        @_u_property
+        def _u_getter__astichi_arg__(self):
+            raise AttributeError(astichi_bind_external(_u_field_name) + ': constructor-only input')
+        @_u_setter_target__astichi_arg__.setter
+        def _u_setter__astichi_arg__(self, value):
+            raise AttributeError(astichi_bind_external(_u_field_name) + ': constructor-only input')
     ]$
     contribution HiddenInitVarAccessor = HiddenInitVar {
         index FieldOrder order FieldOrder target properties { build /ClassDef }
-        ident getter = FieldName ident setter_target = FieldName ident setter = FieldName
-        external field_name = FieldName
+        ident _u_getter = FieldName ident _u_setter_target = FieldName ident _u_setter = FieldName
+        external _u_field_name = FieldName
     }
     matcher HiddenInitVarAccessors(field: InitVars) -> contribution { default -> HiddenInitVarAccessor }
     resource ClassValue = template $[
-        field_name__astichi_arg__ = astichi_pass(schema, outer_bind=True).by_name[astichi_bind_external(field_literal)]["default_value"]
+        _u_field_name__astichi_arg__ = astichi_pass(_u_schema, outer_bind=True).by_name[astichi_bind_external(_u_field_literal)]["default_value"]
     ]$
     resource PlainProperty = template $[
-        @property
-        def getter__astichi_arg__(self):
-            return self._u_read_plain(astichi_bind_external(field_name))
-        @setter_target__astichi_arg__.setter
-        def setter__astichi_arg__(self, value):
-            self._u_write_plain(astichi_bind_external(field_name), value)
+        @_u_property
+        def _u_getter__astichi_arg__(self):
+            return self._u_read_plain(astichi_bind_external(_u_field_name))
+        @_u_setter_target__astichi_arg__.setter
+        def _u_setter__astichi_arg__(self, value):
+            self._u_write_plain(astichi_bind_external(_u_field_name), value)
     ]$
     resource Result = template $[
-        astichi_pass(class_registry__astichi_arg__, outer_bind=True).__undoable_views__ = {
-            'default': astichi_pass(class_default__astichi_arg__, outer_bind=True),
-            'current': astichi_pass(class_current__astichi_arg__, outer_bind=True),
-            'working': astichi_pass(class_working__astichi_arg__, outer_bind=True),
+        astichi_pass(_u_class_registry__astichi_arg__, outer_bind=True).__undoable_views__ = {
+            'default': astichi_pass(_u_class_default__astichi_arg__, outer_bind=True),
+            'current': astichi_pass(_u_class_current__astichi_arg__, outer_bind=True),
+            'working': astichi_pass(_u_class_working__astichi_arg__, outer_bind=True),
         }
-        return astichi_pass(class_result__astichi_arg__, outer_bind=True)
+        return astichi_pass(_u_class_result__astichi_arg__, outer_bind=True)
     ]$
     contribution ClassDefinition = ClassProduction {
         as ClassDef index 0 order 0
@@ -134,14 +135,14 @@ concept UndoableCore {
     }
     contribution ReturnClass = Result {
         index 0 order 0 target return_statement { build /Root }
-        ident class_registry = ClassName ident class_default = ClassName
-        ident class_current = CurrentClassName ident class_working = WorkingClassName
-        ident class_result = ClassName
+        ident _u_class_registry = ClassName ident _u_class_default = ClassName
+        ident _u_class_current = CurrentClassName ident _u_class_working = WorkingClassName
+        ident _u_class_result = ClassName
     }
     contribution Required = RequiredParam {
         as InitParam index FieldOrder order FieldOrder
         target init_params { build /ClassDef }
-        ident field_name = FieldName
+        ident _u_field_name = FieldName
     }
     contribution EmptyConstructorParams = EmptyParams {
         index -1 order -1 target init_params { build /ClassDef }
@@ -149,21 +150,21 @@ concept UndoableCore {
     contribution Default = OptionalParam {
         as InitParam index FieldOrder order FieldOrder
         target init_params { build /ClassDef }
-        ident field_name = FieldName
+        ident _u_field_name = FieldName
     }
     contribution InitAssignment = InitValue {
         index FieldOrder order FieldOrder
         target init_values { build /ClassDef }
-        ident field_value = FieldName external field_name = FieldName
+        ident _u_field_value = FieldName external _u_field_name = FieldName
     }
     contribution PlainAccessor = PlainProperty {
         index FieldOrder order FieldOrder target properties { build /ClassDef }
-        ident getter = FieldName ident setter_target = FieldName ident setter = FieldName
-        external field_name = FieldName
+        ident _u_getter = FieldName ident _u_setter_target = FieldName ident _u_setter = FieldName
+        external _u_field_name = FieldName
     }
     contribution ClassAssignment = ClassValue {
         index FieldOrder order FieldOrder target class_values { build /ClassDef }
-        ident field_name = FieldName external field_literal = FieldName
+        ident _u_field_name = FieldName external _u_field_literal = FieldName
     }
     matcher ClassDefinitions(cls: Classes) -> contribution { default -> ClassDefinition }
     matcher Results(cls: Classes) -> contribution { default -> ReturnClass }
@@ -182,7 +183,7 @@ concept UndoableCore {
         phase result from cls: Classes { apply results using Results }
     }
     production ClassProduction(cls: Classes) -> composable {
-        root ClassDef = ClassBundle { ident class_name_0 = ClassName ident current_class_0 = CurrentClassName ident class_name_1 = ClassName ident working_class_0 = WorkingClassName ident class_name_2 = ClassName  }
+        root ClassDef = ClassBundle { ident _u_class_name_0 = ClassName ident _u_class_current_0 = CurrentClassName ident _u_class_name_1 = ClassName ident _u_class_working_0 = WorkingClassName ident _u_class_name_2 = ClassName  }
         phase constructor_boundary { apply constructor_boundary using ConstructorBoundaries }
         phase init_params after constructor_boundary from field: Fields { apply init_params using Constructors }
         phase init_values after init_params from field: Fields { apply init_values using InitAssignments }

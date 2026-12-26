@@ -1,11 +1,12 @@
 # Generated model: Model
-from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY
+from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY as _u_has_default_factory
+_u_property = property
 
-def build_undoable_class(base_cls, *, schema):
+def build_undoable_class(_u_base_cls, _u_schema):
 
-    class Model(base_cls):
+    class Model(_u_base_cls):
         __slots__ = ()
-        __undoable_schema__ = schema
+        __undoable_schema__ = _u_schema
         pass
         pass
         pass
@@ -16,17 +17,17 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        def __init__(self, *, transaction_manager, required, payload=_HAS_DEFAULT_FACTORY, seed=_HAS_DEFAULT_FACTORY, label=_HAS_DEFAULT_FACTORY, count=_HAS_DEFAULT_FACTORY):
-            state = self._u_start(transaction_manager)
-            state.inputs['required'] = required
-            state.inputs['payload'] = payload
-            state.inputs['seed'] = seed
-            state.inputs['label'] = label
-            state.inputs['count'] = count
-            self._u_finish(state)
-        __init__.__annotations__ = {fact['field_name']: fact['annotation'] for fact in schema.fields if fact['init'] and fact['field_kind'] not in {'classvar', 'local_store'}}
+        def __init__(self, *, transaction_manager, required, payload=_u_has_default_factory, seed=_u_has_default_factory, label=_u_has_default_factory, count=_u_has_default_factory):
+            _u_node = self._u_start(transaction_manager)
+            _u_node.inputs['required'] = required
+            _u_node.inputs['payload'] = payload
+            _u_node.inputs['seed'] = seed
+            _u_node.inputs['label'] = label
+            _u_node.inputs['count'] = count
+            self._u_finish(_u_node)
+        __init__.__annotations__ = {_u_fact['field_name']: _u_fact['annotation'] for _u_fact in _u_schema.fields if _u_fact['init'] and _u_fact['field_kind'] not in {'classvar', 'local_store'}}
 
-        @property
+        @_u_property
         def required(self):
             state = self._u_state
             if 'required' not in state.values:
@@ -37,7 +38,7 @@ def build_undoable_class(base_cls, *, schema):
         def required(self, value):
             raise AttributeError('required' + ': const reference is read-only')
 
-        @property
+        @_u_property
         def payload(self):
             state = self._u_state
             if 'payload' not in state.values:
@@ -48,7 +49,7 @@ def build_undoable_class(base_cls, *, schema):
         def payload(self, value):
             raise AttributeError('payload' + ': const reference is read-only')
 
-        @property
+        @_u_property
         def seed(self):
             raise AttributeError('seed' + ': constructor-only input')
 
@@ -56,7 +57,7 @@ def build_undoable_class(base_cls, *, schema):
         def seed(self, value):
             raise AttributeError('seed' + ': constructor-only input')
 
-        @property
+        @_u_property
         def label(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
@@ -73,7 +74,7 @@ def build_undoable_class(base_cls, *, schema):
                 raise _u_capture_0.transaction_error('label' + ': constructor baselines are read-only')
             self._u_state.manager._write_managed(self, 'label', value)
 
-        @property
+        @_u_property
         def count(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
@@ -99,7 +100,7 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        @property
+        @_u_property
         def label(self):
             state = self._u_state
             state.manager._require_confirmed()
@@ -116,7 +117,7 @@ def build_undoable_class(base_cls, *, schema):
             _u_capture_0.mutation_guard(self._u_state.manager)
             raise _u_capture_0.transaction_error('label' + ': current managed facade is read-only')
 
-        @property
+        @_u_property
         def count(self):
             state = self._u_state
             state.manager._require_confirmed()
@@ -142,7 +143,7 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        @property
+        @_u_property
         def label(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
@@ -159,7 +160,7 @@ def build_undoable_class(base_cls, *, schema):
                 raise _u_capture_0.transaction_error('label' + ': constructor baselines are read-only')
             self._u_state.manager._write_managed(self, 'label', value)
 
-        @property
+        @_u_property
         def count(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state

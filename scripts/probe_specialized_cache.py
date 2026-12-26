@@ -99,7 +99,7 @@ def bind(code, cls, schema, variant):
     namespace = {"__name__": cls.__module__, **dict.fromkeys(capture_ids(schema.name), carrier)}
     exec(code, namespace)
     base = type(f"{cls.__name__}_UserBase", (RuntimeFacade, cls), {"__slots__": ()})
-    model = namespace["build_undoable_class"](base, schema=schema)
+    model = namespace["build_undoable_class"](base, schema)
     model.__module__, model.__qualname__ = cls.__module__, cls.__qualname__
     return model
 

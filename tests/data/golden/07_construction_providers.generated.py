@@ -1,11 +1,12 @@
 # Generated model: Constructed
-from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY
+from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY as _u_has_default_factory
+_u_property = property
 
-def build_undoable_class(base_cls, *, schema):
+def build_undoable_class(_u_base_cls, _u_schema):
 
-    class Constructed(base_cls):
+    class Constructed(_u_base_cls):
         __slots__ = ()
-        __undoable_schema__ = schema
+        __undoable_schema__ = _u_schema
         pass
         pass
         pass
@@ -16,15 +17,15 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        def __init__(self, *, transaction_manager, doubled=_HAS_DEFAULT_FACTORY, base=_HAS_DEFAULT_FACTORY, derived=_HAS_DEFAULT_FACTORY):
-            state = self._u_start(transaction_manager)
-            state.inputs['doubled'] = doubled
-            state.inputs['base'] = base
-            state.inputs['derived'] = derived
-            self._u_finish(state)
-        __init__.__annotations__ = {fact['field_name']: fact['annotation'] for fact in schema.fields if fact['init'] and fact['field_kind'] not in {'classvar', 'local_store'}}
+        def __init__(self, *, transaction_manager, doubled=_u_has_default_factory, base=_u_has_default_factory, derived=_u_has_default_factory):
+            _u_node = self._u_start(transaction_manager)
+            _u_node.inputs['doubled'] = doubled
+            _u_node.inputs['base'] = base
+            _u_node.inputs['derived'] = derived
+            self._u_finish(_u_node)
+        __init__.__annotations__ = {_u_fact['field_name']: _u_fact['annotation'] for _u_fact in _u_schema.fields if _u_fact['init'] and _u_fact['field_kind'] not in {'classvar', 'local_store'}}
 
-        @property
+        @_u_property
         def doubled(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
@@ -41,7 +42,7 @@ def build_undoable_class(base_cls, *, schema):
                 raise _u_capture_0.transaction_error('doubled' + ': constructor baselines are read-only')
             self._u_state.manager._write_managed(self, 'doubled', value)
 
-        @property
+        @_u_property
         def base(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
@@ -58,7 +59,7 @@ def build_undoable_class(base_cls, *, schema):
                 raise _u_capture_0.transaction_error('base' + ': constructor baselines are read-only')
             self._u_state.manager._write_managed(self, 'base', value)
 
-        @property
+        @_u_property
         def derived(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
@@ -84,7 +85,7 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        @property
+        @_u_property
         def doubled(self):
             state = self._u_state
             state.manager._require_confirmed()
@@ -101,7 +102,7 @@ def build_undoable_class(base_cls, *, schema):
             _u_capture_0.mutation_guard(self._u_state.manager)
             raise _u_capture_0.transaction_error('doubled' + ': current managed facade is read-only')
 
-        @property
+        @_u_property
         def base(self):
             state = self._u_state
             state.manager._require_confirmed()
@@ -118,7 +119,7 @@ def build_undoable_class(base_cls, *, schema):
             _u_capture_0.mutation_guard(self._u_state.manager)
             raise _u_capture_0.transaction_error('base' + ': current managed facade is read-only')
 
-        @property
+        @_u_property
         def derived(self):
             state = self._u_state
             state.manager._require_confirmed()
@@ -144,7 +145,7 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        @property
+        @_u_property
         def doubled(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
@@ -161,7 +162,7 @@ def build_undoable_class(base_cls, *, schema):
                 raise _u_capture_0.transaction_error('doubled' + ': constructor baselines are read-only')
             self._u_state.manager._write_managed(self, 'doubled', value)
 
-        @property
+        @_u_property
         def base(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
@@ -178,7 +179,7 @@ def build_undoable_class(base_cls, *, schema):
                 raise _u_capture_0.transaction_error('base' + ': constructor baselines are read-only')
             self._u_state.manager._write_managed(self, 'base', value)
 
-        @property
+        @_u_property
         def derived(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
@@ -198,13 +199,14 @@ def build_undoable_class(base_cls, *, schema):
     return Constructed
 
 # Generated model: ConstructorWrite
-from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY
+from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY as _u_has_default_factory
+_u_property = property
 
-def build_undoable_class(base_cls, *, schema):
+def build_undoable_class(_u_base_cls, _u_schema):
 
-    class ConstructorWrite(base_cls):
+    class ConstructorWrite(_u_base_cls):
         __slots__ = ()
-        __undoable_schema__ = schema
+        __undoable_schema__ = _u_schema
         pass
         pass
         pass
@@ -215,14 +217,14 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        def __init__(self, *, transaction_manager, base=_HAS_DEFAULT_FACTORY, bad=_HAS_DEFAULT_FACTORY):
-            state = self._u_start(transaction_manager)
-            state.inputs['base'] = base
-            state.inputs['bad'] = bad
-            self._u_finish(state)
-        __init__.__annotations__ = {fact['field_name']: fact['annotation'] for fact in schema.fields if fact['init'] and fact['field_kind'] not in {'classvar', 'local_store'}}
+        def __init__(self, *, transaction_manager, base=_u_has_default_factory, bad=_u_has_default_factory):
+            _u_node = self._u_start(transaction_manager)
+            _u_node.inputs['base'] = base
+            _u_node.inputs['bad'] = bad
+            self._u_finish(_u_node)
+        __init__.__annotations__ = {_u_fact['field_name']: _u_fact['annotation'] for _u_fact in _u_schema.fields if _u_fact['init'] and _u_fact['field_kind'] not in {'classvar', 'local_store'}}
 
-        @property
+        @_u_property
         def base(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
@@ -239,7 +241,7 @@ def build_undoable_class(base_cls, *, schema):
                 raise _u_capture_0.transaction_error('base' + ': constructor baselines are read-only')
             self._u_state.manager._write_managed(self, 'base', value)
 
-        @property
+        @_u_property
         def bad(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
@@ -265,7 +267,7 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        @property
+        @_u_property
         def base(self):
             state = self._u_state
             state.manager._require_confirmed()
@@ -282,7 +284,7 @@ def build_undoable_class(base_cls, *, schema):
             _u_capture_0.mutation_guard(self._u_state.manager)
             raise _u_capture_0.transaction_error('base' + ': current managed facade is read-only')
 
-        @property
+        @_u_property
         def bad(self):
             state = self._u_state
             state.manager._require_confirmed()
@@ -308,7 +310,7 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        @property
+        @_u_property
         def base(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
@@ -325,7 +327,7 @@ def build_undoable_class(base_cls, *, schema):
                 raise _u_capture_0.transaction_error('base' + ': constructor baselines are read-only')
             self._u_state.manager._write_managed(self, 'base', value)
 
-        @property
+        @_u_property
         def bad(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
@@ -345,13 +347,14 @@ def build_undoable_class(base_cls, *, schema):
     return ConstructorWrite
 
 # Generated model: Recursive
-from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY
+from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY as _u_has_default_factory
+_u_property = property
 
-def build_undoable_class(base_cls, *, schema):
+def build_undoable_class(_u_base_cls, _u_schema):
 
-    class Recursive(base_cls):
+    class Recursive(_u_base_cls):
         __slots__ = ()
-        __undoable_schema__ = schema
+        __undoable_schema__ = _u_schema
         pass
         pass
         pass
@@ -362,14 +365,14 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        def __init__(self, *, transaction_manager, a=_HAS_DEFAULT_FACTORY, b=_HAS_DEFAULT_FACTORY):
-            state = self._u_start(transaction_manager)
-            state.inputs['a'] = a
-            state.inputs['b'] = b
-            self._u_finish(state)
-        __init__.__annotations__ = {fact['field_name']: fact['annotation'] for fact in schema.fields if fact['init'] and fact['field_kind'] not in {'classvar', 'local_store'}}
+        def __init__(self, *, transaction_manager, a=_u_has_default_factory, b=_u_has_default_factory):
+            _u_node = self._u_start(transaction_manager)
+            _u_node.inputs['a'] = a
+            _u_node.inputs['b'] = b
+            self._u_finish(_u_node)
+        __init__.__annotations__ = {_u_fact['field_name']: _u_fact['annotation'] for _u_fact in _u_schema.fields if _u_fact['init'] and _u_fact['field_kind'] not in {'classvar', 'local_store'}}
 
-        @property
+        @_u_property
         def a(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
@@ -386,7 +389,7 @@ def build_undoable_class(base_cls, *, schema):
                 raise _u_capture_0.transaction_error('a' + ': constructor baselines are read-only')
             self._u_state.manager._write_managed(self, 'a', value)
 
-        @property
+        @_u_property
         def b(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
@@ -412,7 +415,7 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        @property
+        @_u_property
         def a(self):
             state = self._u_state
             state.manager._require_confirmed()
@@ -429,7 +432,7 @@ def build_undoable_class(base_cls, *, schema):
             _u_capture_0.mutation_guard(self._u_state.manager)
             raise _u_capture_0.transaction_error('a' + ': current managed facade is read-only')
 
-        @property
+        @_u_property
         def b(self):
             state = self._u_state
             state.manager._require_confirmed()
@@ -455,7 +458,7 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        @property
+        @_u_property
         def a(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
@@ -472,7 +475,7 @@ def build_undoable_class(base_cls, *, schema):
                 raise _u_capture_0.transaction_error('a' + ': constructor baselines are read-only')
             self._u_state.manager._write_managed(self, 'a', value)
 
-        @property
+        @_u_property
         def b(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
@@ -492,13 +495,14 @@ def build_undoable_class(base_cls, *, schema):
     return Recursive
 
 # Generated model: Unresolved
-from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY
+from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY as _u_has_default_factory
+_u_property = property
 
-def build_undoable_class(base_cls, *, schema):
+def build_undoable_class(_u_base_cls, _u_schema):
 
-    class Unresolved(base_cls):
+    class Unresolved(_u_base_cls):
         __slots__ = ()
-        __undoable_schema__ = schema
+        __undoable_schema__ = _u_schema
         pass
         pass
         pass
@@ -509,14 +513,14 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        def __init__(self, *, transaction_manager, first=_HAS_DEFAULT_FACTORY, later=_HAS_DEFAULT_FACTORY):
-            state = self._u_start(transaction_manager)
-            state.inputs['first'] = first
-            state.inputs['later'] = later
-            self._u_finish(state)
-        __init__.__annotations__ = {fact['field_name']: fact['annotation'] for fact in schema.fields if fact['init'] and fact['field_kind'] not in {'classvar', 'local_store'}}
+        def __init__(self, *, transaction_manager, first=_u_has_default_factory, later=_u_has_default_factory):
+            _u_node = self._u_start(transaction_manager)
+            _u_node.inputs['first'] = first
+            _u_node.inputs['later'] = later
+            self._u_finish(_u_node)
+        __init__.__annotations__ = {_u_fact['field_name']: _u_fact['annotation'] for _u_fact in _u_schema.fields if _u_fact['init'] and _u_fact['field_kind'] not in {'classvar', 'local_store'}}
 
-        @property
+        @_u_property
         def first(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
@@ -533,7 +537,7 @@ def build_undoable_class(base_cls, *, schema):
                 raise _u_capture_0.transaction_error('first' + ': constructor baselines are read-only')
             self._u_state.manager._write_managed(self, 'first', value)
 
-        @property
+        @_u_property
         def later(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
@@ -559,7 +563,7 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        @property
+        @_u_property
         def first(self):
             state = self._u_state
             state.manager._require_confirmed()
@@ -576,7 +580,7 @@ def build_undoable_class(base_cls, *, schema):
             _u_capture_0.mutation_guard(self._u_state.manager)
             raise _u_capture_0.transaction_error('first' + ': current managed facade is read-only')
 
-        @property
+        @_u_property
         def later(self):
             state = self._u_state
             state.manager._require_confirmed()
@@ -602,7 +606,7 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        @property
+        @_u_property
         def first(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
@@ -619,7 +623,7 @@ def build_undoable_class(base_cls, *, schema):
                 raise _u_capture_0.transaction_error('first' + ': constructor baselines are read-only')
             self._u_state.manager._write_managed(self, 'first', value)
 
-        @property
+        @_u_property
         def later(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state

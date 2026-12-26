@@ -8,17 +8,17 @@ concept UndoableConstStatic extends previous.UndoableCore {
     }
     computed collection ConstFields: UndoableField from Fields where FieldKind == "const"
     resource ConstFieldProperty = template $[
-        @property
-        def getter__astichi_arg__(self):
-            return self._u_read_const(astichi_bind_external(field_name))
-        @setter_target__astichi_arg__.setter
-        def setter__astichi_arg__(self, value):
-            self._u_write_const(astichi_bind_external(field_name), value)
+        @_u_property
+        def _u_getter__astichi_arg__(self):
+            return self._u_read_const(astichi_bind_external(_u_field_name))
+        @_u_setter_target__astichi_arg__.setter
+        def _u_setter__astichi_arg__(self, value):
+            self._u_write_const(astichi_bind_external(_u_field_name), value)
     ]$
     contribution ConstFieldAccessor = ConstFieldProperty {
         index FieldOrder order FieldOrder target properties { build /ClassDef }
-        ident getter = FieldName ident setter_target = FieldName ident setter = FieldName
-        external field_name = FieldName
+        ident _u_getter = FieldName ident _u_setter_target = FieldName ident _u_setter = FieldName
+        external _u_field_name = FieldName
     }
     matcher ConstFieldAccessors(field: ConstFields) -> contribution { default -> ConstFieldAccessor }
     extend production ClassProduction {
@@ -26,57 +26,57 @@ concept UndoableConstStatic extends previous.UndoableCore {
     }
     computed collection StaticFields: UndoableField from Fields where FieldKind == "static"
     resource StaticUnsetProperty = template $[
-        @property
-        def getter__astichi_arg__(self):
-            return self._u_read_unset_static(astichi_bind_external(field_name))
-        @setter_target__astichi_arg__.setter
-        def setter__astichi_arg__(self, value):
+        @_u_property
+        def _u_getter__astichi_arg__(self):
+            return self._u_read_unset_static(astichi_bind_external(_u_field_name))
+        @_u_setter_target__astichi_arg__.setter
+        def _u_setter__astichi_arg__(self, value):
             with astichi_hole(lazy_setter) as astichi_fallback:
-                self._u_write_once_static(astichi_bind_external(field_name), value)
+                self._u_write_once_static(astichi_bind_external(_u_field_name), value)
     ]$
     contribution StaticUnsetAccessor = StaticUnsetProperty {
         as StaticAccessor index FieldOrder order FieldOrder
         target properties { build /ClassDef }
-        ident getter = FieldName ident setter_target = FieldName ident setter = FieldName
-        external field_name = FieldName
+        ident _u_getter = FieldName ident _u_setter_target = FieldName ident _u_setter = FieldName
+        external _u_field_name = FieldName
     }
     resource StaticDefaultProperty = template $[
-        @property
-        def getter__astichi_arg__(self):
-            return self._u_read_default_static(astichi_bind_external(field_name))
-        @setter_target__astichi_arg__.setter
-        def setter__astichi_arg__(self, value):
+        @_u_property
+        def _u_getter__astichi_arg__(self):
+            return self._u_read_default_static(astichi_bind_external(_u_field_name))
+        @_u_setter_target__astichi_arg__.setter
+        def _u_setter__astichi_arg__(self, value):
             with astichi_hole(lazy_setter) as astichi_fallback:
-                self._u_write_once_static(astichi_bind_external(field_name), value)
+                self._u_write_once_static(astichi_bind_external(_u_field_name), value)
     ]$
     contribution StaticDefaultAccessor = StaticDefaultProperty {
         as StaticAccessor index FieldOrder order FieldOrder
         target properties { build /ClassDef }
-        ident getter = FieldName ident setter_target = FieldName ident setter = FieldName
-        external field_name = FieldName
+        ident _u_getter = FieldName ident _u_setter_target = FieldName ident _u_setter = FieldName
+        external _u_field_name = FieldName
     }
     resource StaticFactoryProperty = template $[
-        @property
-        def getter__astichi_arg__(self):
-            return self._u_read_factory_static(astichi_bind_external(field_name))
-        @setter_target__astichi_arg__.setter
-        def setter__astichi_arg__(self, value):
+        @_u_property
+        def _u_getter__astichi_arg__(self):
+            return self._u_read_factory_static(astichi_bind_external(_u_field_name))
+        @_u_setter_target__astichi_arg__.setter
+        def _u_setter__astichi_arg__(self, value):
             with astichi_hole(lazy_setter) as astichi_fallback:
-                self._u_write_once_static(astichi_bind_external(field_name), value)
+                self._u_write_once_static(astichi_bind_external(_u_field_name), value)
     ]$
     contribution StaticFactoryAccessor = StaticFactoryProperty {
         as StaticAccessor index FieldOrder order FieldOrder
         target properties { build /ClassDef }
-        ident getter = FieldName ident setter_target = FieldName ident setter = FieldName
-        external field_name = FieldName
+        ident _u_getter = FieldName ident _u_setter_target = FieldName ident _u_setter = FieldName
+        external _u_field_name = FieldName
     }
     resource MutableStaticSetter = template $[
-        astichi_pass(self, outer_bind=True)._u_write_mutable_static(astichi_bind_external(field_name), astichi_pass(value, outer_bind=True))
+        astichi_pass(self, outer_bind=True)._u_write_mutable_static(astichi_bind_external(_u_field_name), astichi_pass(value, outer_bind=True))
     ]$
     contribution MutableStaticSetterContribution = MutableStaticSetter {
         index FieldOrder order FieldOrder
         target lazy_setter { build /ClassDef/StaticAccessor[FieldOrder] }
-        external field_name = FieldName
+        external _u_field_name = FieldName
     }
     matcher StaticFieldAccessors(field: StaticFields) -> contribution {
         rule factory when HasDefaultFactory == True -> StaticFactoryAccessor

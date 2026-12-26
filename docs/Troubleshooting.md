@@ -18,11 +18,11 @@
 | A cache hit does not appear | Inspect [cache diagnostics](Cache.md); check startup environment, identity and storage trust/availability. |
 | Windows CPython 3.15 install lacks an Astichi wheel | See [installation qualification](GettingStarted.md#installation); a source build is not qualified here. |
 
-## Known declaration limitation
+## Reserved names
 
-A field named `schema` currently collides with a generated capture and fails
-during decoration. Use another name. The integration preserves that existing
-limitation; it does not claim arbitrary field-name support.
+A "reserved field name" or "reserved class name" error means the generated class
+already gives that name a meaning. Choose another; see the
+[full list](API.md#reserved-names).
 
 `HistoryFaultError` means unexpected backend ownership/completion evidence. There
 is no recovery/reset operation; consult [the failure reference](API.md#absence-snapshots-and-failures)

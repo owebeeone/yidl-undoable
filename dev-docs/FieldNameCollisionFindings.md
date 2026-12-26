@@ -1,8 +1,9 @@
 # Field-name collision findings
 
-Date: 25 December 2026. Status: findings only. Nothing is fixed, and no source,
-template, test or dependency was changed. The user asked for the causes of three
-failing field names to be traced and written up.
+Date: 25 December 2026. Status: fixed on 26 December 2026; see
+[What was changed](#what-was-changed). The rest of this document describes the
+code before the fix. The user asked for the causes of three failing field names
+to be traced and written up.
 
 ## Result
 
@@ -255,3 +256,31 @@ field_name  first: AttributeError: 'str' object has no attribute 'setter'       
 self        first: LifecycleDefinitionError: Model: Undoable AST generation/exe   last: LifecycleDefinitionError: Model: Undoable AST generation/exe
 _HAS_DEFAULT_FACTORY as classvar, first: [1, 1]  last: [2, 2]
 ```
+
+## What was changed
+
+Six of the seven names now work: `state`, `schema`, `property`,
+`_HAS_DEFAULT_FACTORY`, `fact` and `field_name`. The templates' own names, and
+all their slots, now start with `_u_`, which the harvester already refuses for
+fields. `self` is refused, as are eight double-underscore names. The
+[reserved names](../docs/API.md#reserved-names) are listed in the API guide.
+
+Class names had the same problem. `schema`, `property`, `base_cls` and
+`_HAS_DEFAULT_FACTORY` now work. `AttributeError`, `NotImplemented` and
+`isinstance` are refused.
+
+`tests/test_template_names.py` and canonical story 26 cover both.
+
+### Still open in Astichi
+
+These need Astichi's Python engine on Python 3.13 or later. The native engine,
+and the Python engine on 3.12, are not affected. Both were present before this
+change, and the cause has not been traced.
+
+| Field name | Outcome | Silent |
+| --- | --- | --- |
+| `_`, with `eq=True, order=True` | `__eq__` compares `self == other` instead of `self._ == other._`. The ordering tuples hold `self` instead of `self._` | yes |
+| The name of a template hole, for example `properties`, `init_params` or `eq_steps` (21 names found) | `ValueError: incompatible demand-port declarations` while the class is built, when enough other fields are declared | no |
+
+Some of those holes are in Dataclass's shared comparison templates, so renaming
+holes in Undoable alone would not remove the second row.

@@ -1,11 +1,12 @@
 # Generated model: base
-from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY
+from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY as _u_has_default_factory
+_u_property = property
 
-def build_undoable_class(base_cls, *, schema):
+def build_undoable_class(_u_base_cls, _u_schema):
 
-    class LayerNode(base_cls):
+    class LayerNode(_u_base_cls):
         __slots__ = ()
-        __undoable_schema__ = schema
+        __undoable_schema__ = _u_schema
         pass
         pass
         pass
@@ -16,19 +17,19 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        def __init__(self, *, transaction_manager, plain=_HAS_DEFAULT_FACTORY, constant=_HAS_DEFAULT_FACTORY, delayed=_HAS_DEFAULT_FACTORY, value=_HAS_DEFAULT_FACTORY, items=_HAS_DEFAULT_FACTORY, scratch=_HAS_DEFAULT_FACTORY, resource=_HAS_DEFAULT_FACTORY):
-            state = self._u_start(transaction_manager)
-            state.inputs['plain'] = plain
-            state.inputs['constant'] = constant
-            state.inputs['delayed'] = delayed
-            state.inputs['value'] = value
-            state.inputs['items'] = items
-            state.inputs['scratch'] = scratch
-            state.inputs['resource'] = resource
-            self._u_finish(state)
-        __init__.__annotations__ = {fact['field_name']: fact['annotation'] for fact in schema.fields if fact['init'] and fact['field_kind'] not in {'classvar', 'local_store'}}
+        def __init__(self, *, transaction_manager, plain=_u_has_default_factory, constant=_u_has_default_factory, delayed=_u_has_default_factory, value=_u_has_default_factory, items=_u_has_default_factory, scratch=_u_has_default_factory, resource=_u_has_default_factory):
+            _u_node = self._u_start(transaction_manager)
+            _u_node.inputs['plain'] = plain
+            _u_node.inputs['constant'] = constant
+            _u_node.inputs['delayed'] = delayed
+            _u_node.inputs['value'] = value
+            _u_node.inputs['items'] = items
+            _u_node.inputs['scratch'] = scratch
+            _u_node.inputs['resource'] = resource
+            self._u_finish(_u_node)
+        __init__.__annotations__ = {_u_fact['field_name']: _u_fact['annotation'] for _u_fact in _u_schema.fields if _u_fact['init'] and _u_fact['field_kind'] not in {'classvar', 'local_store'}}
 
-        @property
+        @_u_property
         def plain(self):
             return self._u_read_plain('plain')
 
@@ -36,7 +37,7 @@ def build_undoable_class(base_cls, *, schema):
         def plain(self, value):
             self._u_write_plain('plain', value)
 
-        @property
+        @_u_property
         def constant(self):
             return self._u_read_const('constant')
 
@@ -44,7 +45,7 @@ def build_undoable_class(base_cls, *, schema):
         def constant(self, value):
             self._u_write_const('constant', value)
 
-        @property
+        @_u_property
         def delayed(self):
             return self._u_read_default_static('delayed')
 
@@ -52,7 +53,7 @@ def build_undoable_class(base_cls, *, schema):
         def delayed(self, value):
             self._u_write_once_static('delayed', value)
 
-        @property
+        @_u_property
         def value(self):
             return self._u_read_managed('value')
 
@@ -60,7 +61,7 @@ def build_undoable_class(base_cls, *, schema):
         def value(self, value):
             self._u_write_managed('value', value)
 
-        @property
+        @_u_property
         def items(self):
             return self._u_read_managed('items')
 
@@ -68,7 +69,7 @@ def build_undoable_class(base_cls, *, schema):
         def items(self, value):
             self._u_write_managed('items', value)
 
-        @property
+        @_u_property
         def scratch(self):
             return self._u_read_factory_transient('scratch')
 
@@ -76,7 +77,7 @@ def build_undoable_class(base_cls, *, schema):
         def scratch(self, value):
             self._u_write_transient('scratch', value)
 
-        @property
+        @_u_property
         def resource(self):
             return self._u_read_binding('resource')
 
@@ -84,7 +85,7 @@ def build_undoable_class(base_cls, *, schema):
         def resource(self, value):
             self._u_write_scalar_binding('resource', value)
 
-        @property
+        @_u_property
         def cache(self):
             return self._u_read_plain('cache')
 
@@ -101,7 +102,7 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        @property
+        @_u_property
         def value(self):
             return self._u_read_current_managed('value')
 
@@ -109,7 +110,7 @@ def build_undoable_class(base_cls, *, schema):
         def value(self, value):
             self._u_write_current_managed('value', value)
 
-        @property
+        @_u_property
         def items(self):
             return self._u_read_current_managed('items')
 
@@ -126,7 +127,7 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        @property
+        @_u_property
         def value(self):
             return self._u_read_working_managed('value')
 
@@ -134,7 +135,7 @@ def build_undoable_class(base_cls, *, schema):
         def value(self, value):
             self._u_write_managed('value', value)
 
-        @property
+        @_u_property
         def items(self):
             return self._u_read_working_managed('items')
 
@@ -145,31 +146,32 @@ def build_undoable_class(base_cls, *, schema):
     return LayerNode
 
 # Generated model: binding
-from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY
+from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY as _u_has_default_factory
+_u_property = property
 
-def build_undoable_class(base_cls, *, schema):
+def build_undoable_class(_u_base_cls, _u_schema):
 
-    class LayerNode(base_cls):
+    class LayerNode(_u_base_cls):
         __slots__ = ()
-        __undoable_schema__ = schema
+        __undoable_schema__ = _u_schema
         pass
         pass
         pass
         pass
 
-        def __init__(self, *, transaction_manager, plain=_HAS_DEFAULT_FACTORY, constant=_HAS_DEFAULT_FACTORY, delayed=_HAS_DEFAULT_FACTORY, value=_HAS_DEFAULT_FACTORY, items=_HAS_DEFAULT_FACTORY, scratch=_HAS_DEFAULT_FACTORY, resource=_HAS_DEFAULT_FACTORY):
-            state = self._u_start(transaction_manager)
-            state.inputs['plain'] = plain
-            state.inputs['constant'] = constant
-            state.inputs['delayed'] = delayed
-            state.inputs['value'] = value
-            state.inputs['items'] = items
-            state.inputs['scratch'] = scratch
-            state.inputs['resource'] = resource
-            self._u_finish(state)
-        __init__.__annotations__ = {fact['field_name']: fact['annotation'] for fact in schema.fields if fact['init'] and fact['field_kind'] not in {'classvar', 'local_store'}}
+        def __init__(self, *, transaction_manager, plain=_u_has_default_factory, constant=_u_has_default_factory, delayed=_u_has_default_factory, value=_u_has_default_factory, items=_u_has_default_factory, scratch=_u_has_default_factory, resource=_u_has_default_factory):
+            _u_node = self._u_start(transaction_manager)
+            _u_node.inputs['plain'] = plain
+            _u_node.inputs['constant'] = constant
+            _u_node.inputs['delayed'] = delayed
+            _u_node.inputs['value'] = value
+            _u_node.inputs['items'] = items
+            _u_node.inputs['scratch'] = scratch
+            _u_node.inputs['resource'] = resource
+            self._u_finish(_u_node)
+        __init__.__annotations__ = {_u_fact['field_name']: _u_fact['annotation'] for _u_fact in _u_schema.fields if _u_fact['init'] and _u_fact['field_kind'] not in {'classvar', 'local_store'}}
 
-        @property
+        @_u_property
         def plain(self):
             return self._u_read_plain('plain')
 
@@ -177,7 +179,7 @@ def build_undoable_class(base_cls, *, schema):
         def plain(self, value):
             self._u_write_plain('plain', value)
 
-        @property
+        @_u_property
         def constant(self):
             return self._u_read_const('constant')
 
@@ -185,7 +187,7 @@ def build_undoable_class(base_cls, *, schema):
         def constant(self, value):
             self._u_write_const('constant', value)
 
-        @property
+        @_u_property
         def delayed(self):
             return self._u_read_default_static('delayed')
 
@@ -193,7 +195,7 @@ def build_undoable_class(base_cls, *, schema):
         def delayed(self, value):
             self._u_write_once_static('delayed', value)
 
-        @property
+        @_u_property
         def value(self):
             return self._u_read_managed('value')
 
@@ -201,7 +203,7 @@ def build_undoable_class(base_cls, *, schema):
         def value(self, value):
             self._u_write_managed('value', value)
 
-        @property
+        @_u_property
         def items(self):
             return self._u_read_managed('items')
 
@@ -209,7 +211,7 @@ def build_undoable_class(base_cls, *, schema):
         def items(self, value):
             self._u_write_managed('items', value)
 
-        @property
+        @_u_property
         def scratch(self):
             return self._u_read_factory_transient('scratch')
 
@@ -217,7 +219,7 @@ def build_undoable_class(base_cls, *, schema):
         def scratch(self, value):
             self._u_write_transient('scratch', value)
 
-        @property
+        @_u_property
         def resource(self):
             return self._u_read_binding('resource')
 
@@ -238,27 +240,28 @@ def build_undoable_class(base_cls, *, schema):
     return LayerNode
 
 # Generated model: const_static
-from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY
+from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY as _u_has_default_factory
+_u_property = property
 
-def build_undoable_class(base_cls, *, schema):
+def build_undoable_class(_u_base_cls, _u_schema):
 
-    class LayerNode(base_cls):
+    class LayerNode(_u_base_cls):
         __slots__ = ()
-        __undoable_schema__ = schema
+        __undoable_schema__ = _u_schema
         pass
         pass
         pass
         pass
 
-        def __init__(self, *, transaction_manager, plain=_HAS_DEFAULT_FACTORY, constant=_HAS_DEFAULT_FACTORY, delayed=_HAS_DEFAULT_FACTORY):
-            state = self._u_start(transaction_manager)
-            state.inputs['plain'] = plain
-            state.inputs['constant'] = constant
-            state.inputs['delayed'] = delayed
-            self._u_finish(state)
-        __init__.__annotations__ = {fact['field_name']: fact['annotation'] for fact in schema.fields if fact['init'] and fact['field_kind'] not in {'classvar', 'local_store'}}
+        def __init__(self, *, transaction_manager, plain=_u_has_default_factory, constant=_u_has_default_factory, delayed=_u_has_default_factory):
+            _u_node = self._u_start(transaction_manager)
+            _u_node.inputs['plain'] = plain
+            _u_node.inputs['constant'] = constant
+            _u_node.inputs['delayed'] = delayed
+            self._u_finish(_u_node)
+        __init__.__annotations__ = {_u_fact['field_name']: _u_fact['annotation'] for _u_fact in _u_schema.fields if _u_fact['init'] and _u_fact['field_kind'] not in {'classvar', 'local_store'}}
 
-        @property
+        @_u_property
         def plain(self):
             return self._u_read_plain('plain')
 
@@ -266,7 +269,7 @@ def build_undoable_class(base_cls, *, schema):
         def plain(self, value):
             self._u_write_plain('plain', value)
 
-        @property
+        @_u_property
         def constant(self):
             return self._u_read_const('constant')
 
@@ -274,7 +277,7 @@ def build_undoable_class(base_cls, *, schema):
         def constant(self, value):
             self._u_write_const('constant', value)
 
-        @property
+        @_u_property
         def delayed(self):
             return self._u_read_default_static('delayed')
 
@@ -295,25 +298,26 @@ def build_undoable_class(base_cls, *, schema):
     return LayerNode
 
 # Generated model: core
-from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY
+from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY as _u_has_default_factory
+_u_property = property
 
-def build_undoable_class(base_cls, *, schema):
+def build_undoable_class(_u_base_cls, _u_schema):
 
-    class LayerNode(base_cls):
+    class LayerNode(_u_base_cls):
         __slots__ = ()
-        __undoable_schema__ = schema
+        __undoable_schema__ = _u_schema
         pass
         pass
         pass
         pass
 
-        def __init__(self, *, transaction_manager, plain=_HAS_DEFAULT_FACTORY):
-            state = self._u_start(transaction_manager)
-            state.inputs['plain'] = plain
-            self._u_finish(state)
-        __init__.__annotations__ = {fact['field_name']: fact['annotation'] for fact in schema.fields if fact['init'] and fact['field_kind'] not in {'classvar', 'local_store'}}
+        def __init__(self, *, transaction_manager, plain=_u_has_default_factory):
+            _u_node = self._u_start(transaction_manager)
+            _u_node.inputs['plain'] = plain
+            self._u_finish(_u_node)
+        __init__.__annotations__ = {_u_fact['field_name']: _u_fact['annotation'] for _u_fact in _u_schema.fields if _u_fact['init'] and _u_fact['field_kind'] not in {'classvar', 'local_store'}}
 
-        @property
+        @_u_property
         def plain(self):
             return self._u_read_plain('plain')
 
@@ -334,29 +338,30 @@ def build_undoable_class(base_cls, *, schema):
     return LayerNode
 
 # Generated model: default_factories
-from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY
+from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY as _u_has_default_factory
+_u_property = property
 
-def build_undoable_class(base_cls, *, schema):
+def build_undoable_class(_u_base_cls, _u_schema):
 
-    class LayerNode(base_cls):
+    class LayerNode(_u_base_cls):
         __slots__ = ()
-        __undoable_schema__ = schema
+        __undoable_schema__ = _u_schema
         pass
         pass
         pass
         pass
 
-        def __init__(self, *, transaction_manager, plain=_HAS_DEFAULT_FACTORY, constant=_HAS_DEFAULT_FACTORY, delayed=_HAS_DEFAULT_FACTORY, value=_HAS_DEFAULT_FACTORY, items=_HAS_DEFAULT_FACTORY):
-            state = self._u_start(transaction_manager)
-            state.inputs['plain'] = plain
-            state.inputs['constant'] = constant
-            state.inputs['delayed'] = delayed
-            state.inputs['value'] = value
-            state.inputs['items'] = items
-            self._u_finish(state)
-        __init__.__annotations__ = {fact['field_name']: fact['annotation'] for fact in schema.fields if fact['init'] and fact['field_kind'] not in {'classvar', 'local_store'}}
+        def __init__(self, *, transaction_manager, plain=_u_has_default_factory, constant=_u_has_default_factory, delayed=_u_has_default_factory, value=_u_has_default_factory, items=_u_has_default_factory):
+            _u_node = self._u_start(transaction_manager)
+            _u_node.inputs['plain'] = plain
+            _u_node.inputs['constant'] = constant
+            _u_node.inputs['delayed'] = delayed
+            _u_node.inputs['value'] = value
+            _u_node.inputs['items'] = items
+            self._u_finish(_u_node)
+        __init__.__annotations__ = {_u_fact['field_name']: _u_fact['annotation'] for _u_fact in _u_schema.fields if _u_fact['init'] and _u_fact['field_kind'] not in {'classvar', 'local_store'}}
 
-        @property
+        @_u_property
         def plain(self):
             return self._u_read_plain('plain')
 
@@ -364,7 +369,7 @@ def build_undoable_class(base_cls, *, schema):
         def plain(self, value):
             self._u_write_plain('plain', value)
 
-        @property
+        @_u_property
         def constant(self):
             return self._u_read_const('constant')
 
@@ -372,7 +377,7 @@ def build_undoable_class(base_cls, *, schema):
         def constant(self, value):
             self._u_write_const('constant', value)
 
-        @property
+        @_u_property
         def delayed(self):
             return self._u_read_default_static('delayed')
 
@@ -380,7 +385,7 @@ def build_undoable_class(base_cls, *, schema):
         def delayed(self, value):
             self._u_write_once_static('delayed', value)
 
-        @property
+        @_u_property
         def value(self):
             return self._u_read_managed('value')
 
@@ -388,7 +393,7 @@ def build_undoable_class(base_cls, *, schema):
         def value(self, value):
             self._u_write_managed('value', value)
 
-        @property
+        @_u_property
         def items(self):
             return self._u_read_managed('items')
 
@@ -409,31 +414,32 @@ def build_undoable_class(base_cls, *, schema):
     return LayerNode
 
 # Generated model: local_store
-from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY
+from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY as _u_has_default_factory
+_u_property = property
 
-def build_undoable_class(base_cls, *, schema):
+def build_undoable_class(_u_base_cls, _u_schema):
 
-    class LayerNode(base_cls):
+    class LayerNode(_u_base_cls):
         __slots__ = ()
-        __undoable_schema__ = schema
+        __undoable_schema__ = _u_schema
         pass
         pass
         pass
         pass
 
-        def __init__(self, *, transaction_manager, plain=_HAS_DEFAULT_FACTORY, constant=_HAS_DEFAULT_FACTORY, delayed=_HAS_DEFAULT_FACTORY, value=_HAS_DEFAULT_FACTORY, items=_HAS_DEFAULT_FACTORY, scratch=_HAS_DEFAULT_FACTORY, resource=_HAS_DEFAULT_FACTORY):
-            state = self._u_start(transaction_manager)
-            state.inputs['plain'] = plain
-            state.inputs['constant'] = constant
-            state.inputs['delayed'] = delayed
-            state.inputs['value'] = value
-            state.inputs['items'] = items
-            state.inputs['scratch'] = scratch
-            state.inputs['resource'] = resource
-            self._u_finish(state)
-        __init__.__annotations__ = {fact['field_name']: fact['annotation'] for fact in schema.fields if fact['init'] and fact['field_kind'] not in {'classvar', 'local_store'}}
+        def __init__(self, *, transaction_manager, plain=_u_has_default_factory, constant=_u_has_default_factory, delayed=_u_has_default_factory, value=_u_has_default_factory, items=_u_has_default_factory, scratch=_u_has_default_factory, resource=_u_has_default_factory):
+            _u_node = self._u_start(transaction_manager)
+            _u_node.inputs['plain'] = plain
+            _u_node.inputs['constant'] = constant
+            _u_node.inputs['delayed'] = delayed
+            _u_node.inputs['value'] = value
+            _u_node.inputs['items'] = items
+            _u_node.inputs['scratch'] = scratch
+            _u_node.inputs['resource'] = resource
+            self._u_finish(_u_node)
+        __init__.__annotations__ = {_u_fact['field_name']: _u_fact['annotation'] for _u_fact in _u_schema.fields if _u_fact['init'] and _u_fact['field_kind'] not in {'classvar', 'local_store'}}
 
-        @property
+        @_u_property
         def plain(self):
             return self._u_read_plain('plain')
 
@@ -441,7 +447,7 @@ def build_undoable_class(base_cls, *, schema):
         def plain(self, value):
             self._u_write_plain('plain', value)
 
-        @property
+        @_u_property
         def constant(self):
             return self._u_read_const('constant')
 
@@ -449,7 +455,7 @@ def build_undoable_class(base_cls, *, schema):
         def constant(self, value):
             self._u_write_const('constant', value)
 
-        @property
+        @_u_property
         def delayed(self):
             return self._u_read_default_static('delayed')
 
@@ -457,7 +463,7 @@ def build_undoable_class(base_cls, *, schema):
         def delayed(self, value):
             self._u_write_once_static('delayed', value)
 
-        @property
+        @_u_property
         def value(self):
             return self._u_read_managed('value')
 
@@ -465,7 +471,7 @@ def build_undoable_class(base_cls, *, schema):
         def value(self, value):
             self._u_write_managed('value', value)
 
-        @property
+        @_u_property
         def items(self):
             return self._u_read_managed('items')
 
@@ -473,7 +479,7 @@ def build_undoable_class(base_cls, *, schema):
         def items(self, value):
             self._u_write_managed('items', value)
 
-        @property
+        @_u_property
         def scratch(self):
             return self._u_read_factory_transient('scratch')
 
@@ -481,7 +487,7 @@ def build_undoable_class(base_cls, *, schema):
         def scratch(self, value):
             self._u_write_transient('scratch', value)
 
-        @property
+        @_u_property
         def resource(self):
             return self._u_read_binding('resource')
 
@@ -489,7 +495,7 @@ def build_undoable_class(base_cls, *, schema):
         def resource(self, value):
             self._u_write_scalar_binding('resource', value)
 
-        @property
+        @_u_property
         def cache(self):
             return self._u_read_plain('cache')
 
@@ -510,28 +516,29 @@ def build_undoable_class(base_cls, *, schema):
     return LayerNode
 
 # Generated model: managed
-from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY
+from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY as _u_has_default_factory
+_u_property = property
 
-def build_undoable_class(base_cls, *, schema):
+def build_undoable_class(_u_base_cls, _u_schema):
 
-    class LayerNode(base_cls):
+    class LayerNode(_u_base_cls):
         __slots__ = ()
-        __undoable_schema__ = schema
+        __undoable_schema__ = _u_schema
         pass
         pass
         pass
         pass
 
-        def __init__(self, *, transaction_manager, plain=_HAS_DEFAULT_FACTORY, constant=_HAS_DEFAULT_FACTORY, delayed=_HAS_DEFAULT_FACTORY, value=_HAS_DEFAULT_FACTORY):
-            state = self._u_start(transaction_manager)
-            state.inputs['plain'] = plain
-            state.inputs['constant'] = constant
-            state.inputs['delayed'] = delayed
-            state.inputs['value'] = value
-            self._u_finish(state)
-        __init__.__annotations__ = {fact['field_name']: fact['annotation'] for fact in schema.fields if fact['init'] and fact['field_kind'] not in {'classvar', 'local_store'}}
+        def __init__(self, *, transaction_manager, plain=_u_has_default_factory, constant=_u_has_default_factory, delayed=_u_has_default_factory, value=_u_has_default_factory):
+            _u_node = self._u_start(transaction_manager)
+            _u_node.inputs['plain'] = plain
+            _u_node.inputs['constant'] = constant
+            _u_node.inputs['delayed'] = delayed
+            _u_node.inputs['value'] = value
+            self._u_finish(_u_node)
+        __init__.__annotations__ = {_u_fact['field_name']: _u_fact['annotation'] for _u_fact in _u_schema.fields if _u_fact['init'] and _u_fact['field_kind'] not in {'classvar', 'local_store'}}
 
-        @property
+        @_u_property
         def plain(self):
             return self._u_read_plain('plain')
 
@@ -539,7 +546,7 @@ def build_undoable_class(base_cls, *, schema):
         def plain(self, value):
             self._u_write_plain('plain', value)
 
-        @property
+        @_u_property
         def constant(self):
             return self._u_read_const('constant')
 
@@ -547,7 +554,7 @@ def build_undoable_class(base_cls, *, schema):
         def constant(self, value):
             self._u_write_const('constant', value)
 
-        @property
+        @_u_property
         def delayed(self):
             return self._u_read_default_static('delayed')
 
@@ -555,7 +562,7 @@ def build_undoable_class(base_cls, *, schema):
         def delayed(self, value):
             self._u_write_once_static('delayed', value)
 
-        @property
+        @_u_property
         def value(self):
             return self._u_read_managed('value')
 
@@ -576,30 +583,31 @@ def build_undoable_class(base_cls, *, schema):
     return LayerNode
 
 # Generated model: transient
-from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY
+from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY as _u_has_default_factory
+_u_property = property
 
-def build_undoable_class(base_cls, *, schema):
+def build_undoable_class(_u_base_cls, _u_schema):
 
-    class LayerNode(base_cls):
+    class LayerNode(_u_base_cls):
         __slots__ = ()
-        __undoable_schema__ = schema
+        __undoable_schema__ = _u_schema
         pass
         pass
         pass
         pass
 
-        def __init__(self, *, transaction_manager, plain=_HAS_DEFAULT_FACTORY, constant=_HAS_DEFAULT_FACTORY, delayed=_HAS_DEFAULT_FACTORY, value=_HAS_DEFAULT_FACTORY, items=_HAS_DEFAULT_FACTORY, scratch=_HAS_DEFAULT_FACTORY):
-            state = self._u_start(transaction_manager)
-            state.inputs['plain'] = plain
-            state.inputs['constant'] = constant
-            state.inputs['delayed'] = delayed
-            state.inputs['value'] = value
-            state.inputs['items'] = items
-            state.inputs['scratch'] = scratch
-            self._u_finish(state)
-        __init__.__annotations__ = {fact['field_name']: fact['annotation'] for fact in schema.fields if fact['init'] and fact['field_kind'] not in {'classvar', 'local_store'}}
+        def __init__(self, *, transaction_manager, plain=_u_has_default_factory, constant=_u_has_default_factory, delayed=_u_has_default_factory, value=_u_has_default_factory, items=_u_has_default_factory, scratch=_u_has_default_factory):
+            _u_node = self._u_start(transaction_manager)
+            _u_node.inputs['plain'] = plain
+            _u_node.inputs['constant'] = constant
+            _u_node.inputs['delayed'] = delayed
+            _u_node.inputs['value'] = value
+            _u_node.inputs['items'] = items
+            _u_node.inputs['scratch'] = scratch
+            self._u_finish(_u_node)
+        __init__.__annotations__ = {_u_fact['field_name']: _u_fact['annotation'] for _u_fact in _u_schema.fields if _u_fact['init'] and _u_fact['field_kind'] not in {'classvar', 'local_store'}}
 
-        @property
+        @_u_property
         def plain(self):
             return self._u_read_plain('plain')
 
@@ -607,7 +615,7 @@ def build_undoable_class(base_cls, *, schema):
         def plain(self, value):
             self._u_write_plain('plain', value)
 
-        @property
+        @_u_property
         def constant(self):
             return self._u_read_const('constant')
 
@@ -615,7 +623,7 @@ def build_undoable_class(base_cls, *, schema):
         def constant(self, value):
             self._u_write_const('constant', value)
 
-        @property
+        @_u_property
         def delayed(self):
             return self._u_read_default_static('delayed')
 
@@ -623,7 +631,7 @@ def build_undoable_class(base_cls, *, schema):
         def delayed(self, value):
             self._u_write_once_static('delayed', value)
 
-        @property
+        @_u_property
         def value(self):
             return self._u_read_managed('value')
 
@@ -631,7 +639,7 @@ def build_undoable_class(base_cls, *, schema):
         def value(self, value):
             self._u_write_managed('value', value)
 
-        @property
+        @_u_property
         def items(self):
             return self._u_read_managed('items')
 
@@ -639,7 +647,7 @@ def build_undoable_class(base_cls, *, schema):
         def items(self, value):
             self._u_write_managed('items', value)
 
-        @property
+        @_u_property
         def scratch(self):
             return self._u_read_factory_transient('scratch')
 
@@ -660,31 +668,32 @@ def build_undoable_class(base_cls, *, schema):
     return LayerNode
 
 # Generated model: views
-from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY
+from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY as _u_has_default_factory
+_u_property = property
 
-def build_undoable_class(base_cls, *, schema):
+def build_undoable_class(_u_base_cls, _u_schema):
 
-    class LayerNode(base_cls):
+    class LayerNode(_u_base_cls):
         __slots__ = ()
-        __undoable_schema__ = schema
+        __undoable_schema__ = _u_schema
         pass
         pass
         pass
         pass
 
-        def __init__(self, *, transaction_manager, plain=_HAS_DEFAULT_FACTORY, constant=_HAS_DEFAULT_FACTORY, delayed=_HAS_DEFAULT_FACTORY, value=_HAS_DEFAULT_FACTORY, items=_HAS_DEFAULT_FACTORY, scratch=_HAS_DEFAULT_FACTORY, resource=_HAS_DEFAULT_FACTORY):
-            state = self._u_start(transaction_manager)
-            state.inputs['plain'] = plain
-            state.inputs['constant'] = constant
-            state.inputs['delayed'] = delayed
-            state.inputs['value'] = value
-            state.inputs['items'] = items
-            state.inputs['scratch'] = scratch
-            state.inputs['resource'] = resource
-            self._u_finish(state)
-        __init__.__annotations__ = {fact['field_name']: fact['annotation'] for fact in schema.fields if fact['init'] and fact['field_kind'] not in {'classvar', 'local_store'}}
+        def __init__(self, *, transaction_manager, plain=_u_has_default_factory, constant=_u_has_default_factory, delayed=_u_has_default_factory, value=_u_has_default_factory, items=_u_has_default_factory, scratch=_u_has_default_factory, resource=_u_has_default_factory):
+            _u_node = self._u_start(transaction_manager)
+            _u_node.inputs['plain'] = plain
+            _u_node.inputs['constant'] = constant
+            _u_node.inputs['delayed'] = delayed
+            _u_node.inputs['value'] = value
+            _u_node.inputs['items'] = items
+            _u_node.inputs['scratch'] = scratch
+            _u_node.inputs['resource'] = resource
+            self._u_finish(_u_node)
+        __init__.__annotations__ = {_u_fact['field_name']: _u_fact['annotation'] for _u_fact in _u_schema.fields if _u_fact['init'] and _u_fact['field_kind'] not in {'classvar', 'local_store'}}
 
-        @property
+        @_u_property
         def plain(self):
             return self._u_read_plain('plain')
 
@@ -692,7 +701,7 @@ def build_undoable_class(base_cls, *, schema):
         def plain(self, value):
             self._u_write_plain('plain', value)
 
-        @property
+        @_u_property
         def constant(self):
             return self._u_read_const('constant')
 
@@ -700,7 +709,7 @@ def build_undoable_class(base_cls, *, schema):
         def constant(self, value):
             self._u_write_const('constant', value)
 
-        @property
+        @_u_property
         def delayed(self):
             return self._u_read_default_static('delayed')
 
@@ -708,7 +717,7 @@ def build_undoable_class(base_cls, *, schema):
         def delayed(self, value):
             self._u_write_once_static('delayed', value)
 
-        @property
+        @_u_property
         def value(self):
             return self._u_read_managed('value')
 
@@ -716,7 +725,7 @@ def build_undoable_class(base_cls, *, schema):
         def value(self, value):
             self._u_write_managed('value', value)
 
-        @property
+        @_u_property
         def items(self):
             return self._u_read_managed('items')
 
@@ -724,7 +733,7 @@ def build_undoable_class(base_cls, *, schema):
         def items(self, value):
             self._u_write_managed('items', value)
 
-        @property
+        @_u_property
         def scratch(self):
             return self._u_read_factory_transient('scratch')
 
@@ -732,7 +741,7 @@ def build_undoable_class(base_cls, *, schema):
         def scratch(self, value):
             self._u_write_transient('scratch', value)
 
-        @property
+        @_u_property
         def resource(self):
             return self._u_read_binding('resource')
 
@@ -740,7 +749,7 @@ def build_undoable_class(base_cls, *, schema):
         def resource(self, value):
             self._u_write_scalar_binding('resource', value)
 
-        @property
+        @_u_property
         def cache(self):
             return self._u_read_plain('cache')
 
@@ -752,7 +761,7 @@ def build_undoable_class(base_cls, *, schema):
         __slots__ = ()
         pass
 
-        @property
+        @_u_property
         def value(self):
             return self._u_read_current_managed('value')
 
@@ -760,7 +769,7 @@ def build_undoable_class(base_cls, *, schema):
         def value(self, value):
             self._u_write_current_managed('value', value)
 
-        @property
+        @_u_property
         def items(self):
             return self._u_read_current_managed('items')
 
@@ -772,7 +781,7 @@ def build_undoable_class(base_cls, *, schema):
         __slots__ = ()
         pass
 
-        @property
+        @_u_property
         def value(self):
             return self._u_read_working_managed('value')
 
@@ -780,7 +789,7 @@ def build_undoable_class(base_cls, *, schema):
         def value(self, value):
             self._u_write_managed('value', value)
 
-        @property
+        @_u_property
         def items(self):
             return self._u_read_working_managed('items')
 

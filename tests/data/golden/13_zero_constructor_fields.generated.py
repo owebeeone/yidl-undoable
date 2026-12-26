@@ -1,11 +1,12 @@
 # Generated model: ClassOnly
-from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY
+from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY as _u_has_default_factory
+_u_property = property
 
-def build_undoable_class(base_cls, *, schema):
+def build_undoable_class(_u_base_cls, _u_schema):
 
-    class ClassOnly(base_cls):
+    class ClassOnly(_u_base_cls):
         __slots__ = ()
-        __undoable_schema__ = schema
+        __undoable_schema__ = _u_schema
         pass
         pass
         pass
@@ -14,13 +15,13 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
         pass
-        label = schema.by_name['label']['default_value']
+        label = _u_schema.by_name['label']['default_value']
 
         def __init__(self, *, transaction_manager):
-            state = self._u_start(transaction_manager)
+            _u_node = self._u_start(transaction_manager)
             pass
-            self._u_finish(state)
-        __init__.__annotations__ = {fact['field_name']: fact['annotation'] for fact in schema.fields if fact['init'] and fact['field_kind'] not in {'classvar', 'local_store'}}
+            self._u_finish(_u_node)
+        __init__.__annotations__ = {_u_fact['field_name']: _u_fact['annotation'] for _u_fact in _u_schema.fields if _u_fact['init'] and _u_fact['field_kind'] not in {'classvar', 'local_store'}}
         pass
 
     class ClassOnly_Current(ClassOnly):
@@ -46,13 +47,14 @@ def build_undoable_class(base_cls, *, schema):
     return ClassOnly
 
 # Generated model: Empty
-from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY
+from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY as _u_has_default_factory
+_u_property = property
 
-def build_undoable_class(base_cls, *, schema):
+def build_undoable_class(_u_base_cls, _u_schema):
 
-    class Empty(base_cls):
+    class Empty(_u_base_cls):
         __slots__ = ()
-        __undoable_schema__ = schema
+        __undoable_schema__ = _u_schema
         pass
         pass
         pass
@@ -64,10 +66,10 @@ def build_undoable_class(base_cls, *, schema):
         pass
 
         def __init__(self, *, transaction_manager):
-            state = self._u_start(transaction_manager)
+            _u_node = self._u_start(transaction_manager)
             pass
-            self._u_finish(state)
-        __init__.__annotations__ = {fact['field_name']: fact['annotation'] for fact in schema.fields if fact['init'] and fact['field_kind'] not in {'classvar', 'local_store'}}
+            self._u_finish(_u_node)
+        __init__.__annotations__ = {_u_fact['field_name']: _u_fact['annotation'] for _u_fact in _u_schema.fields if _u_fact['init'] and _u_fact['field_kind'] not in {'classvar', 'local_store'}}
         pass
 
     class Empty_Current(Empty):
@@ -93,13 +95,14 @@ def build_undoable_class(base_cls, *, schema):
     return Empty
 
 # Generated model: NoInputs
-from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY
+from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY as _u_has_default_factory
+_u_property = property
 
-def build_undoable_class(base_cls, *, schema):
+def build_undoable_class(_u_base_cls, _u_schema):
 
-    class NoInputs(base_cls):
+    class NoInputs(_u_base_cls):
         __slots__ = ()
-        __undoable_schema__ = schema
+        __undoable_schema__ = _u_schema
         pass
         pass
         pass
@@ -111,12 +114,12 @@ def build_undoable_class(base_cls, *, schema):
         pass
 
         def __init__(self, *, transaction_manager):
-            state = self._u_start(transaction_manager)
+            _u_node = self._u_start(transaction_manager)
             pass
-            self._u_finish(state)
-        __init__.__annotations__ = {fact['field_name']: fact['annotation'] for fact in schema.fields if fact['init'] and fact['field_kind'] not in {'classvar', 'local_store'}}
+            self._u_finish(_u_node)
+        __init__.__annotations__ = {_u_fact['field_name']: _u_fact['annotation'] for _u_fact in _u_schema.fields if _u_fact['init'] and _u_fact['field_kind'] not in {'classvar', 'local_store'}}
 
-        @property
+        @_u_property
         def value(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
@@ -142,7 +145,7 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        @property
+        @_u_property
         def value(self):
             state = self._u_state
             state.manager._require_confirmed()
@@ -168,7 +171,7 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        @property
+        @_u_property
         def value(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
@@ -188,13 +191,14 @@ def build_undoable_class(base_cls, *, schema):
     return NoInputs
 
 # Generated model: ScratchOnly
-from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY
+from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY as _u_has_default_factory
+_u_property = property
 
-def build_undoable_class(base_cls, *, schema):
+def build_undoable_class(_u_base_cls, _u_schema):
 
-    class ScratchOnly(base_cls):
+    class ScratchOnly(_u_base_cls):
         __slots__ = ()
-        __undoable_schema__ = schema
+        __undoable_schema__ = _u_schema
         pass
         pass
         pass
@@ -206,12 +210,12 @@ def build_undoable_class(base_cls, *, schema):
         pass
 
         def __init__(self, *, transaction_manager):
-            state = self._u_start(transaction_manager)
+            _u_node = self._u_start(transaction_manager)
             pass
-            self._u_finish(state)
-        __init__.__annotations__ = {fact['field_name']: fact['annotation'] for fact in schema.fields if fact['init'] and fact['field_kind'] not in {'classvar', 'local_store'}}
+            self._u_finish(_u_node)
+        __init__.__annotations__ = {_u_fact['field_name']: _u_fact['annotation'] for _u_fact in _u_schema.fields if _u_fact['init'] and _u_fact['field_kind'] not in {'classvar', 'local_store'}}
 
-        @property
+        @_u_property
         def cache(self):
             state = self._u_state
             if 'cache' not in state.values:
@@ -245,13 +249,14 @@ def build_undoable_class(base_cls, *, schema):
     return ScratchOnly
 
 # Generated model: kind
-from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY
+from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY as _u_has_default_factory
+_u_property = property
 
-def build_undoable_class(base_cls, *, schema):
+def build_undoable_class(_u_base_cls, _u_schema):
 
-    class NoInputs(base_cls):
+    class NoInputs(_u_base_cls):
         __slots__ = ()
-        __undoable_schema__ = schema
+        __undoable_schema__ = _u_schema
         pass
         pass
         pass
@@ -263,12 +268,12 @@ def build_undoable_class(base_cls, *, schema):
         pass
 
         def __init__(self, *, transaction_manager):
-            state = self._u_start(transaction_manager)
+            _u_node = self._u_start(transaction_manager)
             pass
-            self._u_finish(state)
-        __init__.__annotations__ = {fact['field_name']: fact['annotation'] for fact in schema.fields if fact['init'] and fact['field_kind'] not in {'classvar', 'local_store'}}
+            self._u_finish(_u_node)
+        __init__.__annotations__ = {_u_fact['field_name']: _u_fact['annotation'] for _u_fact in _u_schema.fields if _u_fact['init'] and _u_fact['field_kind'] not in {'classvar', 'local_store'}}
 
-        @property
+        @_u_property
         def value(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
@@ -294,7 +299,7 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        @property
+        @_u_property
         def value(self):
             state = self._u_state
             state.manager._require_confirmed()
@@ -320,7 +325,7 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        @property
+        @_u_property
         def value(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state

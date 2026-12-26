@@ -4,43 +4,43 @@ export concept UndoableViews
 concept UndoableViews extends previous.UndoableLocalStore {
     computed collection ManagedAccessViews: FieldView from AccessViews where FieldKind == "managed"
     resource CurrentManagedProperty = template $[
-        @property
-        def getter__astichi_arg__(self):
-            return self._u_read_current_managed(astichi_bind_external(field_name))
-        @setter_target__astichi_arg__.setter
-        def setter__astichi_arg__(self, value):
-            self._u_write_current_managed(astichi_bind_external(field_name), value)
+        @_u_property
+        def _u_getter__astichi_arg__(self):
+            return self._u_read_current_managed(astichi_bind_external(_u_field_name))
+        @_u_setter_target__astichi_arg__.setter
+        def _u_setter__astichi_arg__(self, value):
+            self._u_write_current_managed(astichi_bind_external(_u_field_name), value)
     ]$
     contribution CurrentManagedAccessor = CurrentManagedProperty {
         index FieldOrder order FieldOrder target current_properties { build /ClassDef }
-        ident getter = FieldName ident setter_target = FieldName ident setter = FieldName
-        external field_name = FieldName
+        ident _u_getter = FieldName ident _u_setter_target = FieldName ident _u_setter = FieldName
+        external _u_field_name = FieldName
     }
     resource WorkingManagedProperty = template $[
-        @property
-        def getter__astichi_arg__(self):
-            return self._u_read_working_managed(astichi_bind_external(field_name))
-        @setter_target__astichi_arg__.setter
-        def setter__astichi_arg__(self, value):
-            self._u_write_managed(astichi_bind_external(field_name), value)
+        @_u_property
+        def _u_getter__astichi_arg__(self):
+            return self._u_read_working_managed(astichi_bind_external(_u_field_name))
+        @_u_setter_target__astichi_arg__.setter
+        def _u_setter__astichi_arg__(self, value):
+            self._u_write_managed(astichi_bind_external(_u_field_name), value)
     ]$
     contribution WorkingManagedAccessor = WorkingManagedProperty {
         index FieldOrder order FieldOrder target working_properties { build /ClassDef }
-        ident getter = FieldName ident setter_target = FieldName ident setter = FieldName
-        external field_name = FieldName
+        ident _u_getter = FieldName ident _u_setter_target = FieldName ident _u_setter = FieldName
+        external _u_field_name = FieldName
     }
     resource ThawManagedProperty = template $[
-        @property
-        def getter__astichi_arg__(self):
-            return self._u_read_thaw_managed(astichi_bind_external(field_name))
-        @setter_target__astichi_arg__.setter
-        def setter__astichi_arg__(self, value):
-            self._u_write_managed(astichi_bind_external(field_name), value)
+        @_u_property
+        def _u_getter__astichi_arg__(self):
+            return self._u_read_thaw_managed(astichi_bind_external(_u_field_name))
+        @_u_setter_target__astichi_arg__.setter
+        def _u_setter__astichi_arg__(self, value):
+            self._u_write_managed(astichi_bind_external(_u_field_name), value)
     ]$
     contribution ThawManagedAccessor = ThawManagedProperty {
         index FieldOrder order FieldOrder target working_properties { build /ClassDef }
-        ident getter = FieldName ident setter_target = FieldName ident setter = FieldName
-        external field_name = FieldName
+        ident _u_getter = FieldName ident _u_setter_target = FieldName ident _u_setter = FieldName
+        external _u_field_name = FieldName
     }
     matcher ManagedViewAccessors(field: ManagedAccessViews) -> contribution {
         rule current when View == "current" -> CurrentManagedAccessor

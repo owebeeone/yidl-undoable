@@ -156,35 +156,35 @@ concept UndoableComparison extends previous.UndoableViews, comparison.Comparison
     }
     resource HistoricalWriteIdentityPrelude = template $[
         if True:
-            _u_write_scope = astichi_ref(external=capture_path).scope.get()
+            _u_write_scope = astichi_ref(external=_u_capture_path).scope.get()
             if _u_write_scope is not None and _u_write_scope.active:
-                return astichi_ref(external=capture_path).equal(self, other)
+                return astichi_ref(external=_u_capture_path).equal(self, other)
     ]$ { keep self, other, _u_write_scope }
     contribution HistoricalWriteIdentity = HistoricalWriteIdentityPrelude {
         index CmpClassOrder
         target eq_prelude { build /EqMethod }
-        external capture_path = CmpClassId
+        external _u_capture_path = CmpClassId
     }
     matcher EqPreludeContributions(cmp: ComparisonClasses) -> contribution {
         rule view_historical_write when CmpEq == True -> HistoricalWriteIdentity weight 2
     }
     resource ResetIdentity = template $[
-        __eq__ = astichi_ref(external=capture_path).equal
-        __hash__ = astichi_ref(external=capture_path).hash_function
+        __eq__ = astichi_ref(external=_u_capture_path).equal
+        __hash__ = astichi_ref(external=_u_capture_path).hash_function
     ]$ { keep __eq__, __hash__ }
     resource ResetOrder = template $[
-        __lt__ = astichi_ref(external=capture_path).less
-        __le__ = astichi_ref(external=capture_path).less_equal
-        __gt__ = astichi_ref(external=capture_path).greater
-        __ge__ = astichi_ref(external=capture_path).greater_equal
+        __lt__ = astichi_ref(external=_u_capture_path).less
+        __le__ = astichi_ref(external=_u_capture_path).less_equal
+        __gt__ = astichi_ref(external=_u_capture_path).greater
+        __ge__ = astichi_ref(external=_u_capture_path).greater_equal
     ]$ { keep __lt__, __le__, __gt__, __ge__ }
     contribution IdentityReset = ResetIdentity {
         target comparison_reset { build /ClassDef }
-        external capture_path = ClassId
+        external _u_capture_path = ClassId
     }
     contribution OrderReset = ResetOrder {
         target order_reset { build /ClassDef }
-        external capture_path = ClassId
+        external _u_capture_path = ClassId
     }
     matcher IdentityResets(cls: Classes) -> contribution {
         rule view_restore when RestoreIdentity == True -> IdentityReset

@@ -1,11 +1,12 @@
 # Generated model: Custom
-from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY
+from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY as _u_has_default_factory
+_u_property = property
 
-def build_undoable_class(base_cls, *, schema):
+def build_undoable_class(_u_base_cls, _u_schema):
 
-    class Custom(base_cls):
+    class Custom(_u_base_cls):
         __slots__ = ()
-        __undoable_schema__ = schema
+        __undoable_schema__ = _u_schema
         pass
         pass
         pass
@@ -16,13 +17,13 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        def __init__(self, *, transaction_manager, value=_HAS_DEFAULT_FACTORY):
-            state = self._u_start(transaction_manager)
-            state.inputs['value'] = value
-            self._u_finish(state)
-        __init__.__annotations__ = {fact['field_name']: fact['annotation'] for fact in schema.fields if fact['init'] and fact['field_kind'] not in {'classvar', 'local_store'}}
+        def __init__(self, *, transaction_manager, value=_u_has_default_factory):
+            _u_node = self._u_start(transaction_manager)
+            _u_node.inputs['value'] = value
+            self._u_finish(_u_node)
+        __init__.__annotations__ = {_u_fact['field_name']: _u_fact['annotation'] for _u_fact in _u_schema.fields if _u_fact['init'] and _u_fact['field_kind'] not in {'classvar', 'local_store'}}
 
-        @property
+        @_u_property
         def value(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
@@ -48,7 +49,7 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        @property
+        @_u_property
         def value(self):
             state = self._u_state
             state.manager._require_confirmed()
@@ -74,7 +75,7 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        @property
+        @_u_property
         def value(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
@@ -94,13 +95,14 @@ def build_undoable_class(base_cls, *, schema):
     return Custom
 
 # Generated model: Fields
-from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY
+from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY as _u_has_default_factory
+_u_property = property
 
-def build_undoable_class(base_cls, *, schema):
+def build_undoable_class(_u_base_cls, _u_schema):
 
-    class Fields(base_cls):
+    class Fields(_u_base_cls):
         __slots__ = ()
-        __undoable_schema__ = schema
+        __undoable_schema__ = _u_schema
         pass
         pass
         pass
@@ -109,22 +111,22 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
         pass
-        class_value = schema.by_name['class_value']['default_value']
+        class_value = _u_schema.by_name['class_value']['default_value']
 
-        def __init__(self, *, transaction_manager, seed=_HAS_DEFAULT_FACTORY, constant=_HAS_DEFAULT_FACTORY, plain=_HAS_DEFAULT_FACTORY, resource=_HAS_DEFAULT_FACTORY, delayed=_HAS_DEFAULT_FACTORY, replaceable=_HAS_DEFAULT_FACTORY, temporary=_HAS_DEFAULT_FACTORY, value=_HAS_DEFAULT_FACTORY):
-            state = self._u_start(transaction_manager)
-            state.inputs['seed'] = seed
-            state.inputs['constant'] = constant
-            state.inputs['plain'] = plain
-            state.inputs['resource'] = resource
-            state.inputs['delayed'] = delayed
-            state.inputs['replaceable'] = replaceable
-            state.inputs['temporary'] = temporary
-            state.inputs['value'] = value
-            self._u_finish(state)
-        __init__.__annotations__ = {fact['field_name']: fact['annotation'] for fact in schema.fields if fact['init'] and fact['field_kind'] not in {'classvar', 'local_store'}}
+        def __init__(self, *, transaction_manager, seed=_u_has_default_factory, constant=_u_has_default_factory, plain=_u_has_default_factory, resource=_u_has_default_factory, delayed=_u_has_default_factory, replaceable=_u_has_default_factory, temporary=_u_has_default_factory, value=_u_has_default_factory):
+            _u_node = self._u_start(transaction_manager)
+            _u_node.inputs['seed'] = seed
+            _u_node.inputs['constant'] = constant
+            _u_node.inputs['plain'] = plain
+            _u_node.inputs['resource'] = resource
+            _u_node.inputs['delayed'] = delayed
+            _u_node.inputs['replaceable'] = replaceable
+            _u_node.inputs['temporary'] = temporary
+            _u_node.inputs['value'] = value
+            self._u_finish(_u_node)
+        __init__.__annotations__ = {_u_fact['field_name']: _u_fact['annotation'] for _u_fact in _u_schema.fields if _u_fact['init'] and _u_fact['field_kind'] not in {'classvar', 'local_store'}}
 
-        @property
+        @_u_property
         def seed(self):
             raise AttributeError('seed' + ': constructor-only input')
 
@@ -132,7 +134,7 @@ def build_undoable_class(base_cls, *, schema):
         def seed(self, value):
             raise AttributeError('seed' + ': constructor-only input')
 
-        @property
+        @_u_property
         def constant(self):
             state = self._u_state
             if 'constant' not in state.values:
@@ -143,7 +145,7 @@ def build_undoable_class(base_cls, *, schema):
         def constant(self, value):
             raise AttributeError('constant' + ': const reference is read-only')
 
-        @property
+        @_u_property
         def plain(self):
             state = self._u_state
             if 'plain' not in state.values:
@@ -154,7 +156,7 @@ def build_undoable_class(base_cls, *, schema):
         def plain(self, value):
             self._u_state.values['plain'] = value
 
-        @property
+        @_u_property
         def resource(self):
             state = self._u_state
             if 'resource' not in state.values:
@@ -169,7 +171,7 @@ def build_undoable_class(base_cls, *, schema):
             result = state.manager._call(f'{state.schema.name}.' + 'resource' + ': binding validation', lambda: validator('resource', value))
             state.values['resource'] = result
 
-        @property
+        @_u_property
         def cache(self):
             state = self._u_state
             if 'cache' not in state.values:
@@ -180,7 +182,7 @@ def build_undoable_class(base_cls, *, schema):
         def cache(self, value):
             self._u_state.values['cache'] = value
 
-        @property
+        @_u_property
         def delayed(self):
             state = self._u_state
             if 'delayed' not in state.values:
@@ -205,7 +207,7 @@ def build_undoable_class(base_cls, *, schema):
                 raise AttributeError('delayed' + ': lazy reference is already initialized')
             state.values['delayed'] = value
 
-        @property
+        @_u_property
         def replaceable(self):
             state = self._u_state
             if 'replaceable' not in state.values:
@@ -227,7 +229,7 @@ def build_undoable_class(base_cls, *, schema):
         def replaceable(self, value):
             self._u_state.values['replaceable'] = value
 
-        @property
+        @_u_property
         def temporary(self):
             state = self._u_state
             if state.constructing:
@@ -261,7 +263,7 @@ def build_undoable_class(base_cls, *, schema):
                 raise _u_capture_0.transaction_error('current transient facade is read-only')
             edit.transient[self.node_id, 'temporary'] = value
 
-        @property
+        @_u_property
         def value(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
@@ -287,7 +289,7 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        @property
+        @_u_property
         def value(self):
             state = self._u_state
             state.manager._require_confirmed()
@@ -313,7 +315,7 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        @property
+        @_u_property
         def value(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
@@ -333,13 +335,14 @@ def build_undoable_class(base_cls, *, schema):
     return Fields
 
 # Generated model: Sub
-from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY
+from yidl_undoable.undoable_markers import _HAS_DEFAULT_FACTORY as _u_has_default_factory
+_u_property = property
 
-def build_undoable_class(base_cls, *, schema):
+def build_undoable_class(_u_base_cls, _u_schema):
 
-    class Sub(base_cls):
+    class Sub(_u_base_cls):
         __slots__ = ()
-        __undoable_schema__ = schema
+        __undoable_schema__ = _u_schema
         pass
         pass
         pass
@@ -348,23 +351,23 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
         pass
-        class_value = schema.by_name['class_value']['default_value']
+        class_value = _u_schema.by_name['class_value']['default_value']
 
-        def __init__(self, *, transaction_manager, seed=_HAS_DEFAULT_FACTORY, constant=_HAS_DEFAULT_FACTORY, plain=_HAS_DEFAULT_FACTORY, resource=_HAS_DEFAULT_FACTORY, delayed=_HAS_DEFAULT_FACTORY, replaceable=_HAS_DEFAULT_FACTORY, temporary=_HAS_DEFAULT_FACTORY, value=_HAS_DEFAULT_FACTORY, extra=_HAS_DEFAULT_FACTORY):
-            state = self._u_start(transaction_manager)
-            state.inputs['seed'] = seed
-            state.inputs['constant'] = constant
-            state.inputs['plain'] = plain
-            state.inputs['resource'] = resource
-            state.inputs['delayed'] = delayed
-            state.inputs['replaceable'] = replaceable
-            state.inputs['temporary'] = temporary
-            state.inputs['value'] = value
-            state.inputs['extra'] = extra
-            self._u_finish(state)
-        __init__.__annotations__ = {fact['field_name']: fact['annotation'] for fact in schema.fields if fact['init'] and fact['field_kind'] not in {'classvar', 'local_store'}}
+        def __init__(self, *, transaction_manager, seed=_u_has_default_factory, constant=_u_has_default_factory, plain=_u_has_default_factory, resource=_u_has_default_factory, delayed=_u_has_default_factory, replaceable=_u_has_default_factory, temporary=_u_has_default_factory, value=_u_has_default_factory, extra=_u_has_default_factory):
+            _u_node = self._u_start(transaction_manager)
+            _u_node.inputs['seed'] = seed
+            _u_node.inputs['constant'] = constant
+            _u_node.inputs['plain'] = plain
+            _u_node.inputs['resource'] = resource
+            _u_node.inputs['delayed'] = delayed
+            _u_node.inputs['replaceable'] = replaceable
+            _u_node.inputs['temporary'] = temporary
+            _u_node.inputs['value'] = value
+            _u_node.inputs['extra'] = extra
+            self._u_finish(_u_node)
+        __init__.__annotations__ = {_u_fact['field_name']: _u_fact['annotation'] for _u_fact in _u_schema.fields if _u_fact['init'] and _u_fact['field_kind'] not in {'classvar', 'local_store'}}
 
-        @property
+        @_u_property
         def seed(self):
             raise AttributeError('seed' + ': constructor-only input')
 
@@ -372,7 +375,7 @@ def build_undoable_class(base_cls, *, schema):
         def seed(self, value):
             raise AttributeError('seed' + ': constructor-only input')
 
-        @property
+        @_u_property
         def constant(self):
             state = self._u_state
             if 'constant' not in state.values:
@@ -383,7 +386,7 @@ def build_undoable_class(base_cls, *, schema):
         def constant(self, value):
             raise AttributeError('constant' + ': const reference is read-only')
 
-        @property
+        @_u_property
         def plain(self):
             state = self._u_state
             if 'plain' not in state.values:
@@ -394,7 +397,7 @@ def build_undoable_class(base_cls, *, schema):
         def plain(self, value):
             self._u_state.values['plain'] = value
 
-        @property
+        @_u_property
         def resource(self):
             state = self._u_state
             if 'resource' not in state.values:
@@ -409,7 +412,7 @@ def build_undoable_class(base_cls, *, schema):
             result = state.manager._call(f'{state.schema.name}.' + 'resource' + ': binding validation', lambda: validator('resource', value))
             state.values['resource'] = result
 
-        @property
+        @_u_property
         def cache(self):
             state = self._u_state
             if 'cache' not in state.values:
@@ -420,7 +423,7 @@ def build_undoable_class(base_cls, *, schema):
         def cache(self, value):
             self._u_state.values['cache'] = value
 
-        @property
+        @_u_property
         def delayed(self):
             state = self._u_state
             if 'delayed' not in state.values:
@@ -445,7 +448,7 @@ def build_undoable_class(base_cls, *, schema):
                 raise AttributeError('delayed' + ': lazy reference is already initialized')
             state.values['delayed'] = value
 
-        @property
+        @_u_property
         def replaceable(self):
             state = self._u_state
             if 'replaceable' not in state.values:
@@ -467,7 +470,7 @@ def build_undoable_class(base_cls, *, schema):
         def replaceable(self, value):
             self._u_state.values['replaceable'] = value
 
-        @property
+        @_u_property
         def temporary(self):
             state = self._u_state
             if state.constructing:
@@ -501,7 +504,7 @@ def build_undoable_class(base_cls, *, schema):
                 raise _u_capture_0.transaction_error('current transient facade is read-only')
             edit.transient[self.node_id, 'temporary'] = value
 
-        @property
+        @_u_property
         def value(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
@@ -518,7 +521,7 @@ def build_undoable_class(base_cls, *, schema):
                 raise _u_capture_0.transaction_error('value' + ': constructor baselines are read-only')
             self._u_state.manager._write_managed(self, 'value', value)
 
-        @property
+        @_u_property
         def extra(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
@@ -544,7 +547,7 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        @property
+        @_u_property
         def value(self):
             state = self._u_state
             state.manager._require_confirmed()
@@ -561,7 +564,7 @@ def build_undoable_class(base_cls, *, schema):
             _u_capture_0.mutation_guard(self._u_state.manager)
             raise _u_capture_0.transaction_error('value' + ': current managed facade is read-only')
 
-        @property
+        @_u_property
         def extra(self):
             state = self._u_state
             state.manager._require_confirmed()
@@ -587,7 +590,7 @@ def build_undoable_class(base_cls, *, schema):
         pass
         pass
 
-        @property
+        @_u_property
         def value(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
@@ -604,7 +607,7 @@ def build_undoable_class(base_cls, *, schema):
                 raise _u_capture_0.transaction_error('value' + ': constructor baselines are read-only')
             self._u_state.manager._write_managed(self, 'value', value)
 
-        @property
+        @_u_property
         def extra(self):
             self._u_state.manager._require_confirmed()
             state = self._u_state
